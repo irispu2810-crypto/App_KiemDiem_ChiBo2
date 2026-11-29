@@ -486,10 +486,20 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
       <!-- Logo & Title -->
       <div class="flex items-center space-x-3.5">
-        <!-- Huy hiệu VietinBank 3D -->
+        <!-- Logo Chuẩn Thương Hiệu VietinBank -->
         <div
-          class="bg-white text-vtb-red font-black px-3.5 py-1.5 rounded-xl text-lg tracking-wider shadow-lg border border-white/60 flex-shrink-0 flex items-center gap-1.5 cursor-pointer hover:scale-105 transition">
-          <span class="text-vtb-red font-black">VietinBank</span>
+          class="bg-white px-3 py-1.5 rounded-xl shadow-lg border border-white/80 flex-shrink-0 flex items-center cursor-pointer hover:scale-105 transition"
+          title="Ngân hàng TMCP Công Thương Việt Nam (VietinBank)">
+          <svg class="h-7 w-auto" viewBox="0 0 175 38" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VietinBank">
+            <!-- Biểu tượng đồng tiền cổ xanh - đỏ chuẩn nhận diện VietinBank -->
+            <path d="M19 3 A16 16 0 0 1 34.4 23.2 L24.5 23.2 L24.5 13.5 L13.5 13.5 L13.5 19.5 L3.6 19.5 A16 16 0 0 1 19 3 Z" fill="#005993"/>
+            <path d="M19 35 A16 16 0 0 1 3.6 14.8 L13.5 14.8 L13.5 24.5 L24.5 24.5 L24.5 18.5 L34.4 18.5 A16 16 0 0 1 19 35 Z" fill="#D71920"/>
+            <rect x="14.2" y="14.2" width="9.6" height="9.6" fill="#FFFFFF"/>
+            <!-- Wordmark VietinBank hai màu -->
+            <text x="41" y="26.5" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-weight="800" font-size="22" letter-spacing="-0.6">
+              <tspan fill="#005993">Vietin</tspan><tspan fill="#D71920">Bank</tspan>
+            </text>
+          </svg>
         </div>
         <!-- Huy hiệu Búa Liềm Đảng 3D -->
         <div
@@ -3004,7 +3014,7 @@
     // ==========================================
     // HỆ THỐNG TỰ ĐỘNG CẬP NHẬT PHIÊN BẢN MỚI (AUTO-UPDATE)
     // ==========================================
-    const APP_VERSION = '2026.11.29.01';
+    const APP_VERSION = '2026.11.29.02';
 
     function checkForAppUpdate(manual = false) {
       if (!window.location.protocol.startsWith('http')) {
