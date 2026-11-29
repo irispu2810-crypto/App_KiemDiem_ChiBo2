@@ -232,6 +232,160 @@
         transform: scale(1) translateY(0);
       }
     }
+
+    /* =========================================================================
+       STYLES CHO PHÂN HỆ: TIN NHẮN EMOJI & THÔNG BÁO ĐIỀU HÀNH CHI BỘ 2
+       ========================================================================= */
+    #notificationBuilderSection .notify-card {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 20px -2px rgba(0, 51, 102, 0.07), 0 2px 6px -2px rgba(0, 0, 0, 0.04);
+      overflow: hidden;
+    }
+    #notificationBuilderSection .preset-btn {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      color: #003366;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    #notificationBuilderSection .preset-btn:hover,
+    #notificationBuilderSection .preset-btn.active {
+      background: #003366;
+      color: #ffffff;
+      border-color: #003366;
+      box-shadow: 0 3px 8px rgba(0, 51, 102, 0.22);
+    }
+    #notificationBuilderSection .style-option {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      background: #ffffff;
+      transition: all 0.2s ease;
+    }
+    #notificationBuilderSection .style-option:hover {
+      border-color: #bcd9f5;
+      background: #f8fafc;
+    }
+    #notificationBuilderSection .style-option.active {
+      border-color: #003366;
+      background: #e8f2fa;
+      color: #003366;
+      box-shadow: 0 0 0 1.5px #003366;
+    }
+    #notificationBuilderSection .urgency-btn {
+      padding: 8px 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1.5px solid #e2e8f0;
+      background: #ffffff;
+      color: #64748b;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+    #notificationBuilderSection .urgency-btn:hover { border-color: #cbd5e1; background: #f8fafc; }
+    #notificationBuilderSection .urgency-btn.active[data-urgency="normal"] { border-color: #94a3b8; background: #f1f5f9; color: #334155; }
+    #notificationBuilderSection .urgency-btn.active[data-urgency="important"] { border-color: #0284c7; background: #e0f2fe; color: #0369a1; }
+    #notificationBuilderSection .urgency-btn.active[data-urgency="urgent"] { border-color: #d97706; background: #fef3c7; color: #b45309; }
+    #notificationBuilderSection .urgency-btn.active[data-urgency="critical"] { border-color: #dc2626; background: #fee2e2; color: #b91c1c; }
+    #notificationBuilderSection .notify-chip {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      color: #475569;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3.5px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-block;
+      user-select: none;
+    }
+    #notificationBuilderSection .notify-chip:hover { background: #e2e8f0; color: #0f172a; transform: translateY(-1px); }
+    #notificationBuilderSection .tab-btn-notify {
+      background: transparent;
+      border: 1px solid transparent;
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+      padding: 9px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    #notificationBuilderSection .tab-btn-notify.active {
+      background: #ffffff;
+      color: #003366;
+      border-color: #e2e8f0;
+      border-bottom-color: #ffffff;
+      margin-bottom: -1px;
+      font-weight: 700;
+    }
+    #notificationBuilderSection .chat-bubble-container {
+      background: #f1f5f9;
+      border-radius: 14px;
+      padding: 18px;
+      border: 1px solid #e2e8f0;
+    }
+    #notificationBuilderSection .chat-bubble {
+      background: #ffffff;
+      padding: 18px 20px;
+      border-radius: 4px 16px 16px 16px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      white-space: pre-wrap;
+      font-size: 14.5px;
+      color: #1e293b;
+      line-height: 1.65;
+      word-break: break-word;
+      border-left: 4px solid #003366;
+    }
+    #notificationBuilderSection #rawOutputNotify {
+      width: 100%;
+      min-height: 280px;
+      font-family: 'Consolas', 'Menlo', 'Monaco', monospace;
+      font-size: 13.5px;
+      line-height: 1.6;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+      color: #334155;
+      resize: vertical;
+    }
+    #notificationBuilderSection input[type="text"],
+    #notificationBuilderSection textarea,
+    #notificationBuilderSection select {
+      width: 100%;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      color: #0f172a;
+      background: #ffffff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    #notificationBuilderSection input[type="text"]:focus,
+    #notificationBuilderSection textarea:focus,
+    #notificationBuilderSection select:focus {
+      outline: none;
+      border-color: #003366;
+      box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.12);
+    }
   </style>
 </head>
 
@@ -449,6 +603,11 @@
           class="nav-tab nav-tab-3d py-2 px-3.5 text-xs sm:text-sm flex items-center gap-2 whitespace-nowrap">
           <i class="fa-solid fa-folder-open text-amber-300"></i>
           <span>7. Mẫu Biểu Kiểm Điểm</span>
+        </button>
+        <button onclick="switchTab('tab-emoji-notify')" id="btn-tab-emoji-notify"
+          class="nav-tab nav-tab-3d py-2 px-3.5 text-xs sm:text-sm flex items-center gap-2 whitespace-nowrap">
+          <i class="fa-solid fa-bullhorn text-orange-300"></i>
+          <span>8. Tin Nhắn Emoji</span>
         </button>
       </div>
     </div>
@@ -1707,10 +1866,12 @@
                   <i class="fa-solid fa-check-to-slot"></i>
                   <span>Bỏ phiếu / In phiếu</span>
                 </button>
-                <button type="button" onclick="exportVoteFormsDoc('collective')" class="py-2 px-2.5 bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-300 rounded-lg text-xs font-bold transition">
+                <button type="button" onclick="exportVoteFormsDoc('collective')"
+                  class="py-2 px-2.5 bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-300 rounded-lg text-xs font-bold transition">
                   Xuất Phiếu Tập thể (.doc)
                 </button>
-                <button type="button" onclick="exportVoteFormsDoc('members')" class="py-2 px-2.5 bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-300 rounded-lg text-xs font-bold transition">
+                <button type="button" onclick="exportVoteFormsDoc('members')"
+                  class="py-2 px-2.5 bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-300 rounded-lg text-xs font-bold transition">
                   Xuất Phiếu 12 ĐV (.doc)
                 </button>
                 <a href="./Phi%E1%BA%BFu%20%20bi%E1%BB%83u%20quy%E1%BA%BFt%20x%E1%BA%BFp%20lo%E1%BA%A1i%20chi%20b%E1%BB%99%20(T%E1%BA%ADp%20th%E1%BB%83).docx"
@@ -1723,6 +1884,346 @@
                   class="py-2 px-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 rounded-lg text-xs font-bold transition">
                   Mẫu gốc Cá nhân
                 </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 8: TRÌNH TẠO TIN NHẮN & THÔNG BÁO EMOJI (CHI BỘ 2) -->
+    <section id="tab-emoji-notify" class="tab-pane hidden space-y-6">
+      <div id="notificationBuilderSection" class="space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          <!-- CỘT TRÁI: FORM SOẠN THẢO (7/12) -->
+          <div class="lg:col-span-7 space-y-5">
+            <div class="notify-card">
+              <div class="p-4 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
+                <h3 class="font-bold text-slate-800 text-sm md:text-base flex items-center gap-2">
+                  <i class="fa-solid fa-pen-to-square text-vtb-navy"></i>
+                  <span>Trình Tạo Tin Nhắn & Thông Báo Emoji (Chi Bộ 2)</span>
+                </h3>
+                <button type="button" onclick="lamMoiFormNotify()" class="text-xs text-slate-500 hover:text-vtb-red font-semibold transition flex items-center gap-1 cursor-pointer">
+                  <i class="fa-solid fa-rotate-left"></i> Làm mới
+                </button>
+              </div>
+
+              <div class="p-5 space-y-4">
+                <!-- Khối Mẫu Soạn Sẵn (Presets 1-Click cho Chi bộ 2) -->
+                <div class="bg-blue-50/70 border border-blue-200/80 rounded-xl p-3.5">
+                  <div class="text-[11px] font-bold text-vtb-navy uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                    <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i>
+                    <span>Chọn nhanh Mẫu Thông Báo Chi Bộ 2 (Presets 1-Click):</span>
+                  </div>
+                  <div class="flex flex-wrap gap-2">
+                    <button type="button" class="preset-btn active" onclick="apDungMauNotify('hop_chibo')"><span>📣</span> Triệu tập Họp Kiểm Điểm</button>
+                    <button type="button" class="preset-btn" onclick="apDungMauNotify('tu_kiem_diem')"><span>📝</span> Nhắc Tự Kiểm Điểm & 100đ</button>
+                    <button type="button" class="preset-btn" onclick="apDungMauNotify('nhan_xet_cheo')"><span>💬</span> Nhắc Nhận Xét Chéo</button>
+                    <button type="button" class="preset-btn" onclick="apDungMauNotify('bo_phieu_kin')"><span>🗳️</span> Mở Hòm Phiếu Kín</button>
+                    <button type="button" class="preset-btn" onclick="apDungMauNotify('phieu_bo_sung')"><span>📑</span> Phiếu Bổ Sung Hồ Sơ ĐV</button>
+                    <button type="button" class="preset-btn" onclick="apDungMauNotify('gui_link_qr')"><span>🔗</span> Gửi Link & QR Truy Cập</button>
+                    <button type="button" class="preset-btn" onclick="apDungMauNotify('chuc_mung_xeploai')"><span>🏆</span> Thông báo Kết quả Xếp loại</button>
+                  </div>
+                </div>
+
+                <!-- Mức Độ Khẩn Cấp -->
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">
+                    <i class="fa-solid fa-gauge-high text-amber-500 mr-1"></i> Mức độ Khẩn cấp:
+                  </label>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <button type="button" class="urgency-btn active" data-urgency="normal" onclick="chonMucDoKhanNotify('normal', this)">⚪ Bình thường</button>
+                    <button type="button" class="urgency-btn" data-urgency="important" onclick="chonMucDoKhanNotify('important', this)">🔵 Quan trọng</button>
+                    <button type="button" class="urgency-btn" data-urgency="urgent" onclick="chonMucDoKhanNotify('urgent', this)">🟠 Thượng khẩn</button>
+                    <button type="button" class="urgency-btn" data-urgency="critical" onclick="chonMucDoKhanNotify('critical', this)">🔴 Hỏa tốc</button>
+                  </div>
+                </div>
+
+                <!-- Bộ Biểu Tượng (Icon Pack) -->
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1.5">
+                    <i class="fa-solid fa-icons text-blue-600 mr-1"></i> Bộ Biểu Tượng Icon:
+                  </label>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <div class="style-option active" data-pack="standard" onclick="chonGoiIconNotify('standard', this)">
+                      <div class="text-sm mb-0.5">📣 ⏰ 🎯 📌</div>
+                      <span>Chuẩn công sở</span>
+                    </div>
+                    <div class="style-option" data-pack="urgent" onclick="chonGoiIconNotify('urgent', this)">
+                      <div class="text-sm mb-0.5">🚨 ⚡ ⏳ ⚠️</div>
+                      <span>Hỏa tốc / Gấp</span>
+                    </div>
+                    <div class="style-option" data-pack="modern" onclick="chonGoiIconNotify('modern', this)">
+                      <div class="text-sm mb-0.5">🔹 📋 📅 💡</div>
+                      <span>Tinh tế / Gọn</span>
+                    </div>
+                    <div class="style-option" data-pack="energy" onclick="chonGoiIconNotify('energy', this)">
+                      <div class="text-sm mb-0.5">🚀 🔥 ⏱️ 🏆</div>
+                      <span>Thi đua / Quyết tâm</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- BẢNG CHÈN NHANH EMOJI 1-CLICK -->
+                <div class="bg-gradient-to-r from-amber-50/80 via-orange-50/60 to-yellow-50/80 border border-amber-200/90 rounded-xl p-3.5 shadow-2xs">
+                  <div class="flex items-center justify-between mb-2">
+                    <div class="text-[11px] font-bold text-amber-950 uppercase tracking-wider flex items-center gap-1.5">
+                      <span class="text-base">😀</span>
+                      <span>Bảng Emoji Nhanh (1-Click Chèn Vào Tin Nhắn):</span>
+                    </div>
+                    <span class="text-[10px] text-amber-800 italic">Bấm emoji để chèn vào ô đang nhập</span>
+                  </div>
+                  <div class="space-y-1.5 text-sm">
+                    <div class="flex items-center gap-1 flex-wrap">
+                      <span class="text-[10px] font-bold text-slate-500 uppercase w-24 flex-shrink-0">Khẩn / Chú ý:</span>
+                      <div class="flex flex-wrap gap-1">
+                        <button type="button" onclick="insertEmojiToActiveNotifyField('🚨')" class="w-7 h-7 flex items-center justify-center rounded-lg bg-white hover:bg-amber-100 border border-amber-200 hover:scale-110 transition cursor-pointer">🚨</button>
+                        <button type="button" onclick="insertEmojiToActiveNotifyField('⚡')" class="w-7 h-7 flex items-center justify-center rounded-lg bg-white hover:bg-amber-100 border border-amber-200 hover:scale-110 transition cursor-pointer">⚡</button>
+                        <button type="button" onclick="insertEmojiToActiveNotifyField('⏳')" class="w-7 h-7 flex items-center justify-center rounded-lg bg-white hover:bg-amber-100 border border-amber-200 hover:scale-110 transition cursor-pointer">⏳</button>
+                        <button type="button" onclick="insertEmojiToActiveNotifyField('⚠️')" class="w-7 h-7 flex items-center justify-center rounded-lg bg-white hover:bg-amber-100 border border-amber-200 hover:scale-110 transition cursor-pointer">⚠️</button>
+                        <button type="button" onclick="insertEmojiToActiveNotifyField('📣')" class="w-7 h-7 flex items-center justify-center rounded-lg bg-white hover:bg-amber-100 border border-amber-200 hover:scale-110 transition cursor-pointer">📣</button>
+                        <button type="button" onclick="insertEmojiToActiveNotifyField('📌')" class="w-7 h-7 flex items-center justify-center rounded-lg bg-white hover:bg-amber-100 border border-amber-200 hover:scale-110 transition cursor-pointer">📌</button>
+                        <button type="button" onclick="insertEmojiToActiveNotifyField('🎯')" class="w-7 h-7 flex items-center justify-center rounded-lg bg-white hover:bg-amber-100 border border-amber-200 hover:scale-110 transition cursor-pointer">🎯</button>
+                        <button type="button" onclick="insertEmojiToActiveNotifyField('⏰')" class="w-7 h-7 flex items-center justify-center rounded-lg bg-white hover:bg-amber-100 border border-amber-200 hover:scale-110 transition cursor-pointer">⏰</button>
+                        <button type="button" onclick="insertEmojiToActiveNotifyField('🔔')" class="w-7 h-7 flex items-center justify-center rounded-lg bg-white hover:bg-amber-100 border border-amber-200 hover:scale-110 transition cursor-pointer">🔔</button>
+                        <button type="button" onclick="insertEmojiToActiveNotifyField('📢')" class="w-7 h-7 flex items-center justify-center rounded-lg bg-white hover:bg-amber-100 border border-amber-200 hover:scale-110 transition cursor-pointer">📢</button>
+                        <button type="button" onclick="insertEmojiToActiveNotifyField('🔥')" class="w-7 h-7 flex items-center justify-center rounded-lg bg-white hover:bg-amber-100 border border-amber-200 hover:scale-110 transition cursor-pointer">🔥</button>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1 flex-wrap">
+                      <span class="text-[10px] font-bold text-slate-500 uppercase w-24 flex-shrink-0">Đảng / Hội nghị:</span>
+                      <div class="flex flex-wrap gap-1">
+                        <button type="button" onclick="insertEmojiToActiveNotifyField('🇻🇳')" class="w-7 h-7 flex items-center justify-center rounded-lg bg-white hover:bg-amber-100 border border-amber-200 hover:scale-110 transition cursor-pointer">🇻🇳</button>
+                        <button type="button" onclick="insertEmojiToActiveNotifyField('⭐')" class="w-7 h-7 flex items-center justify-center rounded-lg bg-white hover:bg-amber-100 border border-amber-200 hover:scale-110 transition cursor-pointer">⭐</button>
+                        <button type="button" onclick="insertEmojiToActiveNotifyField('🚩')" class="w-7 h-7 flex items-center justify-center rounded-lg bg-white hover:bg-amber-100 border border-amber-200 hover:scale-110 transition cursor-pointer">🚩</button>
+                        <button type="button" onclick="insertEmojiToActiveNotifyField('🗳️')" class="w-7 h-7 flex items-center justify-center rounded-lg bg-white hover:bg-amber-100 border border-amber-200 hover:scale-110 transition cursor-pointer">🗳️</button>
+                        <button type="button" onclick="insertEmojiToActiveNotifyField('📝')" class="w-7 h-7 flex items-center justify-center rounded-lg bg-white hover:bg-amber-100 border border-amber-200 hover:scale-110 transition cursor-pointer">📝</button>
+                        <button type="button" onclick="insertEmojiToActiveNotifyField('📑')" class="w-7 h-7 flex items-center justify-center rounded-lg bg-white hover:bg-amber-100 border border-amber-200 hover:scale-110 transition cursor-pointer">📑</button>
+                        <button type="button" onclick="insertEmojiToActiveNotifyField('🏛️')" class="w-7 h-7 flex items-center justify-center rounded-lg bg-white hover:bg-amber-100 border border-amber-200 hover:scale-110 transition cursor-pointer">🏛️</button>
+                        <button type="button" onclick="insertEmojiToActiveNotifyField('🤝')" class="w-7 h-7 flex items-center justify-center rounded-lg bg-white hover:bg-amber-100 border border-amber-200 hover:scale-110 transition cursor-pointer">🤝</button>
+                        <button type="button" onclick="insertEmojiToActiveNotifyField('🏆')" class="w-7 h-7 flex items-center justify-center rounded-lg bg-white hover:bg-amber-100 border border-amber-200 hover:scale-110 transition cursor-pointer">🏆</button>
+                        <button type="button" onclick="insertEmojiToActiveNotifyField('🎉')" class="w-7 h-7 flex items-center justify-center rounded-lg bg-white hover:bg-amber-100 border border-amber-200 hover:scale-110 transition cursor-pointer">🎉</button>
+                        <button type="button" onclick="insertEmojiToActiveNotifyField('💪')" class="w-7 h-7 flex items-center justify-center rounded-lg bg-white hover:bg-amber-100 border border-amber-200 hover:scale-110 transition cursor-pointer">💪</button>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1 flex-wrap">
+                      <span class="text-[10px] font-bold text-slate-500 uppercase w-24 flex-shrink-0">Tác nghiệp:</span>
+                      <div class="flex flex-wrap gap-1">
+                        <button type="button" onclick="insertEmojiToActiveNotifyField('✅')" class="w-7 h-7 flex items-center justify-center rounded-lg bg-white hover:bg-amber-100 border border-amber-200 hover:scale-110 transition cursor-pointer">✅</button>
+                        <button type="button" onclick="insertEmojiToActiveNotifyField('❌')" class="w-7 h-7 flex items-center justify-center rounded-lg bg-white hover:bg-amber-100 border border-amber-200 hover:scale-110 transition cursor-pointer">❌</button>
+                        <button type="button" onclick="insertEmojiToActiveNotifyField('💡')" class="w-7 h-7 flex items-center justify-center rounded-lg bg-white hover:bg-amber-100 border border-amber-200 hover:scale-110 transition cursor-pointer">💡</button>
+                        <button type="button" onclick="insertEmojiToActiveNotifyField('📅')" class="w-7 h-7 flex items-center justify-center rounded-lg bg-white hover:bg-amber-100 border border-amber-200 hover:scale-110 transition cursor-pointer">📅</button>
+                        <button type="button" onclick="insertEmojiToActiveNotifyField('📍')" class="w-7 h-7 flex items-center justify-center rounded-lg bg-white hover:bg-amber-100 border border-amber-200 hover:scale-110 transition cursor-pointer">📍</button>
+                        <button type="button" onclick="insertEmojiToActiveNotifyField('🔗')" class="w-7 h-7 flex items-center justify-center rounded-lg bg-white hover:bg-amber-100 border border-amber-200 hover:scale-110 transition cursor-pointer">🔗</button>
+                        <button type="button" onclick="insertEmojiToActiveNotifyField('💬')" class="w-7 h-7 flex items-center justify-center rounded-lg bg-white hover:bg-amber-100 border border-amber-200 hover:scale-110 transition cursor-pointer">💬</button>
+                        <button type="button" onclick="insertEmojiToActiveNotifyField('📞')" class="w-7 h-7 flex items-center justify-center rounded-lg bg-white hover:bg-amber-100 border border-amber-200 hover:scale-110 transition cursor-pointer">📞</button>
+                        <button type="button" onclick="insertEmojiToActiveNotifyField('👍')" class="w-7 h-7 flex items-center justify-center rounded-lg bg-white hover:bg-amber-100 border border-amber-200 hover:scale-110 transition cursor-pointer">👍</button>
+                        <button type="button" onclick="insertEmojiToActiveNotifyField('👏')" class="w-7 h-7 flex items-center justify-center rounded-lg bg-white hover:bg-amber-100 border border-amber-200 hover:scale-110 transition cursor-pointer">👏</button>
+                        <button type="button" onclick="insertEmojiToActiveNotifyField('🙏')" class="w-7 h-7 flex items-center justify-center rounded-lg bg-white hover:bg-amber-100 border border-amber-200 hover:scale-110 transition cursor-pointer">🙏</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Kính gửi -->
+                <div>
+                  <div class="flex justify-between items-center mb-1">
+                    <label class="text-xs font-bold text-slate-700 uppercase tracking-wide">
+                      <i class="fa-solid fa-user-tag text-vtb-navy mr-1"></i> Kính gửi (Đối tượng nhận tin):
+                    </label>
+                    <span class="text-[11px] text-slate-400">Gõ hoặc bấm thẻ chọn nhanh</span>
+                  </div>
+                  <input type="text" id="kinhGuiNotify" placeholder="VD: Toàn thể các đồng chí Đảng viên Chi bộ 2" oninput="capNhatTinNhanNotify()">
+                  <div class="flex flex-wrap gap-1.5 mt-1.5">
+                    <span class="notify-chip" onclick="dienNhanhNotify('kinhGuiNotify', 'Toàn thể các đồng chí Đảng viên Chi bộ 2')">+ Toàn thể ĐV Chi bộ 2</span>
+                    <span class="notify-chip" onclick="dienNhanhNotify('kinhGuiNotify', 'Các đồng chí trong Ban Chi ủy Chi bộ 2')">+ Ban Chi ủy</span>
+                    <span class="notify-chip" onclick="dienNhanhNotify('kinhGuiNotify', 'Đồng chí Bí thư & Phó Bí thư Chi bộ 2')">+ Bí thư & Phó Bí thư</span>
+                    <span class="notify-chip" onclick="dienNhanhNotify('kinhGuiNotify', 'Các đồng chí Lãnh đạo quản lý (Mẫu 02A)')">+ Nhóm Lãnh đạo (02A)</span>
+                    <span class="notify-chip" onclick="dienNhanhNotify('kinhGuiNotify', 'Các đồng chí Đảng viên Chi bộ 2 (Mẫu 02B)')">+ Đảng viên (02B)</span>
+                  </div>
+                </div>
+
+                <!-- Tiêu đề -->
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">
+                    <i class="fa-solid fa-heading text-vtb-navy mr-1"></i> Tiêu đề / Trích yếu:
+                  </label>
+                  <input type="text" id="tieuDeNotify" placeholder="VD: [THÔNG BÁO] Triệu tập Hội nghị Kiểm điểm cuối năm 2026 Chi bộ 2" oninput="capNhatTinNhanNotify()">
+                </div>
+
+                <!-- Nội dung chính -->
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">
+                    <i class="fa-solid fa-align-left text-vtb-navy mr-1"></i> Nội dung chính:
+                  </label>
+                  <textarea id="noiDungNotify" rows="3" placeholder="Nhập nội dung thông báo, nhắc việc hoặc điều hành cuộc họp..." oninput="capNhatTinNhanNotify()"></textarea>
+                </div>
+
+                <!-- Thời hạn -->
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">
+                    <i class="fa-solid fa-clock text-amber-600 mr-1"></i> Thời hạn / Thời gian thực hiện:
+                  </label>
+                  <input type="text" id="thoiHanNotify" placeholder="VD: Trước 17h00 hôm nay" oninput="capNhatTinNhanNotify()">
+                  <div class="flex flex-wrap gap-1.5 mt-1.5">
+                    <span class="notify-chip" onclick="dienNhanhNotify('thoiHanNotify', 'Trước 17h00 hôm nay')">+ Hôm nay 17h00</span>
+                    <span class="notify-chip" onclick="dienNhanhNotify('thoiHanNotify', 'Trước 11h30 ngày mai')">+ Trưa mai 11h30</span>
+                    <span class="notify-chip" onclick="dienNhanhNotify('thoiHanNotify', 'Trước 17h00 ngày mai')">+ Chiều mai 17h00</span>
+                    <span class="notify-chip" onclick="dienNhanhNotify('thoiHanNotify', 'Ngay trong buổi họp hôm nay')">+ Ngay trong buổi họp</span>
+                  </div>
+                </div>
+
+                <!-- Yêu cầu -->
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">
+                    <i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> Yêu cầu / Hướng dẫn thực hiện (Tùy chọn):
+                  </label>
+                  <input type="text" id="yeuCauNotify" placeholder="VD: Đề nghị các đồng chí đăng nhập ứng dụng, nhập nhận xét và bấm Lưu." oninput="capNhatTinNhanNotify()">
+                </div>
+
+                <!-- Tài liệu / Link hỗ trợ -->
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">
+                    <i class="fa-solid fa-paperclip text-slate-500 mr-1"></i> Link truy cập / Đầu mối hỗ trợ (Tùy chọn):
+                  </label>
+                  <textarea id="hoTroNotify" rows="2" placeholder="VD: Truy cập https://irispu2810-crypto.github.io/App_KiemDiem_ChiBo2/" oninput="capNhatTinNhanNotify()"></textarea>
+                </div>
+
+                <!-- Lời kết -->
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase tracking-wide mb-1">
+                    <i class="fa-solid fa-handshake text-blue-600 mr-1"></i> Lời kết thúc:
+                  </label>
+                  <select id="loiKetNotify" onchange="capNhatTinNhanNotify()">
+                    <option value="Trân trọng cảm ơn các đồng chí!">Trân trọng cảm ơn các đồng chí!</option>
+                    <option value="Kính đề nghị các đồng chí Đảng viên nghiêm túc thực hiện đúng tiến độ. Trân trọng!">Kính đề nghị các đồng chí Đảng viên nghiêm túc thực hiện đúng tiến độ. Trân trọng!</option>
+                    <option value="Chúc Hội nghị Chi bộ 2 thành công tốt đẹp! Trân trọng.">Chúc Hội nghị Chi bộ 2 thành công tốt đẹp! Trân trọng.</option>
+                    <option value="Trân trọng!">Trân trọng!</option>
+                    <option value="none">[Không sử dụng lời kết]</option>
+                  </select>
+                </div>
+
+                <div class="pt-2 flex items-center justify-between gap-3">
+                  <button type="button" onclick="capNhatTinNhanNotify(true)" class="flex-1 bg-vtb-navy hover:bg-blue-900 text-white font-bold py-2.5 px-4 rounded-xl text-xs md:text-sm transition flex items-center justify-center space-x-2 shadow cursor-pointer">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                    <span>Cập Nhật Lại Tin Nhắn</span>
+                  </button>
+                  <button type="button" onclick="luuBanMauMoiNotify()" class="bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 font-semibold py-2.5 px-4 rounded-xl text-xs transition flex items-center space-x-1.5 cursor-pointer">
+                    <i class="fa-solid fa-bookmark text-amber-500"></i>
+                    <span>Lưu Mẫu</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CỘT PHẢI: XEM TRƯỚC & XUẤT BẢN (5/12) -->
+          <div class="lg:col-span-5 space-y-5">
+            <div class="notify-card">
+              <div class="p-4 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
+                <h3 class="font-bold text-slate-800 text-sm md:text-base flex items-center gap-2">
+                  <i class="fa-solid fa-eye text-emerald-600"></i>
+                  <span>Xem Trước Tin Nhắn (Zalo / Teams)</span>
+                </h3>
+                <span class="text-[11px] text-emerald-600 font-semibold flex items-center gap-1">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> Real-time
+                </span>
+              </div>
+
+              <div class="flex border-b border-slate-200 bg-slate-100/70 px-3 pt-2 gap-2">
+                <button type="button" id="tabChatBtnNotify" class="tab-btn-notify active" onclick="chuyenTabNotify('chat')">
+                  <i class="fa-solid fa-message mr-1 text-blue-600"></i> Bong Bóng Chat
+                </button>
+                <button type="button" id="tabRawBtnNotify" class="tab-btn-notify" onclick="chuyenTabNotify('raw')">
+                  <i class="fa-solid fa-file-lines mr-1 text-slate-600"></i> Văn Bản Thô
+                </button>
+              </div>
+
+              <div class="p-5 space-y-4">
+                <div id="chatViewContainerNotify" class="chat-bubble-container">
+                  <div class="flex items-center gap-2.5 pb-2.5 mb-2.5 border-b border-slate-200">
+                    <div class="w-8 h-8 rounded-full bg-vtb-navy text-white font-bold flex items-center justify-center text-xs shadow-sm">CB2</div>
+                    <div class="flex-1 min-w-0">
+                      <h4 class="text-xs font-bold text-slate-800 truncate">Chi Bộ 2 — VietinBank CN Bảo Lộc</h4>
+                      <span class="text-[10px] text-slate-400">Ban Chi ủy • Vừa xong</span>
+                    </div>
+                  </div>
+                  <div id="chatBubbleNotify" class="chat-bubble"></div>
+                </div>
+
+                <div id="rawViewContainerNotify" class="hidden">
+                  <textarea id="rawOutputNotify" spellcheck="false" oninput="dongBoRawNotify()"></textarea>
+                  <p class="text-[11px] text-slate-400 mt-1">💡 Bạn có thể chỉnh sửa trực tiếp trong ô này trước khi copy.</p>
+                </div>
+
+                <div class="flex items-center justify-between p-2.5 bg-slate-50 border border-slate-200 rounded-lg text-xs text-slate-500">
+                  <div class="flex items-center gap-3">
+                    <span>Ký tự: <strong id="statCharsNotify" class="text-slate-800 font-bold">0</strong></span>
+                    <span>Từ: <strong id="statWordsNotify" class="text-slate-800 font-bold">0</strong></span>
+                    <span>Dòng: <strong id="statLinesNotify" class="text-slate-800 font-bold">0</strong></span>
+                  </div>
+                  <div><span>Đọc: <strong id="statReadingTimeNotify" class="text-slate-800 font-bold">~0s</strong></span></div>
+                </div>
+
+                <div class="space-y-2.5 pt-1">
+                  <button type="button" onclick="copyTextNotify()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl text-sm transition flex items-center justify-center space-x-2 shadow-lg cursor-pointer">
+                    <i class="fa-solid fa-copy text-base"></i>
+                    <span>SAO CHÉP TIN NHẮN (DÁN ZALO)</span>
+                  </button>
+
+                  <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="xuatTheAnhNotify(false)" class="bg-gradient-to-r from-blue-700 to-indigo-800 hover:from-blue-800 hover:to-indigo-900 text-white font-semibold py-2 px-3 rounded-lg text-xs transition flex items-center justify-center space-x-1.5 shadow cursor-pointer">
+                      <i class="fa-solid fa-file-image text-amber-300"></i>
+                      <span>Tải Thẻ Ảnh PNG</span>
+                    </button>
+                    <button type="button" onclick="xuatTheAnhNotify(true)" class="bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 font-semibold py-2 px-3 rounded-lg text-xs transition flex items-center justify-center space-x-1.5 cursor-pointer">
+                      <i class="fa-solid fa-paste"></i>
+                      <span>Copy Thẻ Ảnh</span>
+                    </button>
+                  </div>
+
+                  <div class="grid grid-cols-3 gap-2">
+                    <button type="button" onclick="moZaloWebNotify()" class="bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 font-semibold py-2 px-2 rounded-lg text-xs transition flex items-center justify-center space-x-1 cursor-pointer">
+                      <i class="fa-solid fa-comment-dots text-blue-600"></i>
+                      <span>Mở Zalo Web</span>
+                    </button>
+                    <button type="button" onclick="guiQuaEmailNotify()" class="bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 font-semibold py-2 px-2 rounded-lg text-xs transition flex items-center justify-center space-x-1 cursor-pointer">
+                      <i class="fa-solid fa-envelope text-red-600"></i>
+                      <span>Gửi Email</span>
+                    </button>
+                    <button type="button" onclick="taiFileTxtNotify()" class="bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 font-semibold py-2 px-2 rounded-lg text-xs transition flex items-center justify-center space-x-1 cursor-pointer">
+                      <i class="fa-solid fa-download text-slate-600"></i>
+                      <span>Tải .txt</span>
+                    </button>
+                  </div>
+
+                  <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between">
+                    <div class="flex items-center space-x-2">
+                      <i class="fa-solid fa-qrcode text-emerald-600 text-base"></i>
+                      <div>
+                        <p class="text-xs font-bold text-slate-700">Chia sẻ kèm Mã QR Chi bộ 2</p>
+                        <p class="text-[10px] text-slate-400">Mở mã QR để gửi cùng thông báo Zalo</p>
+                      </div>
+                    </div>
+                    <button type="button" onclick="openQrModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-2.5 py-1.5 rounded-lg shadow-sm transition cursor-pointer">
+                      Mở Mã QR
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- DANH SÁCH MẪU ĐÃ LƯU -->
+            <div class="notify-card">
+              <div class="p-3.5 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
+                <h4 class="font-bold text-slate-700 text-xs uppercase tracking-wide flex items-center gap-1.5">
+                  <i class="fa-solid fa-bookmark text-amber-500"></i> Mẫu Đã Lưu Cá Nhân
+                </h4>
+                <span id="savedPresetsCountNotify" class="text-[10px] font-bold bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">0 mẫu</span>
+              </div>
+              <div id="savedPresetsListNotify" class="p-3 space-y-2 max-h-56 overflow-y-auto text-xs text-slate-500">
+                <p class="italic text-center py-2">Chưa có mẫu lưu riêng nào.</p>
               </div>
             </div>
           </div>
@@ -2503,7 +3004,7 @@
     // ==========================================
     // HỆ THỐNG TỰ ĐỘNG CẬP NHẬT PHIÊN BẢN MỚI (AUTO-UPDATE)
     // ==========================================
-    const APP_VERSION = '2026.11.25.16';
+    const APP_VERSION = '2026.11.29.01';
 
     function checkForAppUpdate(manual = false) {
       if (!window.location.protocol.startsWith('http')) {
@@ -2772,6 +3273,9 @@
       }
       if (tabId === 'tab-templates') {
         renderTemplatesMemberSelect();
+      }
+      if (tabId === 'tab-emoji-notify') {
+        initNotificationBuilderView();
       }
     }
 
@@ -8219,6 +8723,604 @@
       const uniqueSenders = [...new Set(importedSenders)].join(', ');
       showToast(`Đã gộp thành công ${totalReviewsMerged} nhận xét từ: ${uniqueSenders}!`, 'success');
       alert(`✅ ĐÃ NHẬN & GỘP THÀNH CÔNG!\n\n- Số lượng nhận xét đã cập nhật: ${totalReviewsMerged} nhận xét\n- Từ các đồng chí: ${uniqueSenders}\n\nBí thư / Phó Bí thư có thể bấm "Xem Toàn Bộ Nhận Xét" hoặc "Báo Cáo Nhận Xét Điều Hành (.docx)" để xem ngay!`);
+    }
+
+    // ==========================================
+    // TAB 8: TRÌNH TẠO TIN NHẮN & THÔNG BÁO EMOJI (CHI BỘ 2)
+    // ==========================================
+    const NOTIFY_ICON_PACKS = {
+      standard: { kinhGui: "📣", tieuDe: "📌", thoiHan: "⏰", yeuCau: "🎯", hoTro: "📌" },
+      urgent:   { kinhGui: "🚨", tieuDe: "⚡", thoiHan: "⏳", yeuCau: "⚠️", hoTro: "📎" },
+      modern:   { kinhGui: "🔹", tieuDe: "📋", thoiHan: "📅", yeuCau: "💡", hoTro: "🔗" },
+      energy:   { kinhGui: "🚀", tieuDe: "🔥", thoiHan: "⏱️", yeuCau: "🏆", hoTro: "📋" }
+    };
+
+    let lastActiveNotifyField = 'noiDungNotify';
+    document.addEventListener('focusin', function(e) {
+      if (e.target && ['kinhGuiNotify', 'tieuDeNotify', 'noiDungNotify', 'thoiHanNotify', 'yeuCauNotify', 'hoTroNotify', 'rawOutputNotify'].includes(e.target.id)) {
+        lastActiveNotifyField = e.target.id;
+      }
+    });
+
+    function insertEmojiToActiveNotifyField(emoji) {
+      const field = document.getElementById(lastActiveNotifyField) || document.getElementById('noiDungNotify');
+      if (!field) return;
+      const start = (field.selectionStart !== undefined) ? field.selectionStart : field.value.length;
+      const end = (field.selectionEnd !== undefined) ? field.selectionEnd : field.value.length;
+      const val = field.value;
+      field.value = val.substring(0, start) + emoji + val.substring(end);
+      field.selectionStart = field.selectionEnd = start + emoji.length;
+      field.focus();
+      if (field.id === 'rawOutputNotify') {
+        dongBoRawNotify();
+      } else {
+        capNhatTinNhanNotify();
+      }
+      showToast(`Đã chèn emoji ${emoji}`, 'info');
+    }
+
+    function getChiBo2NotifyPresets() {
+      const { dd, mm, yyyy } = parseMeetingDateParts(appData.meeting.date);
+      const loc = appData.meeting.location || 'Hội trường VietinBank Chi nhánh Bảo Lộc';
+      const urlOnline = `https://irispu2810-crypto.github.io/App_KiemDiem_ChiBo2/?v=${APP_VERSION}`;
+      return {
+        hop_chibo: {
+          kinhGui: "Toàn thể các đồng chí Đảng viên Chi bộ 2",
+          tieuDe: `[THÔNG BÁO] Triệu tập Hội nghị Kiểm điểm, đánh giá, xếp loại chất lượng năm ${yyyy}`,
+          noiDung: `Thực hiện kế hoạch của Đảng ủy VietinBank Chi nhánh Bảo Lộc, Chi bộ 2 tổ chức Hội nghị kiểm điểm tập thể và cá nhân năm ${yyyy} tại ${loc}.`,
+          thoiHan: `Ngày ${dd}/${mm}/${yyyy}`,
+          yeuCau: "Đề nghị các đồng chí tham dự đầy đủ, đúng giờ và hoàn thành bản tự kiểm điểm, chấm điểm 100đ trước cuộc họp.",
+          hoTro: `Truy cập ứng dụng Chi bộ 2 tại: ${urlOnline}`,
+          loiKet: "Chúc Hội nghị Chi bộ 2 thành công tốt đẹp! Trân trọng.",
+          urgency: "important",
+          pack: "standard"
+        },
+        tu_kiem_diem: {
+          kinhGui: "Các đồng chí Đảng viên Chi bộ 2",
+          tieuDe: `[NHẮC HẠN] Hoàn thiện Bản tự kiểm điểm & Chấm điểm theo Khung tiêu chí năm ${yyyy}`,
+          noiDung: "Hệ thống đã cập nhật đầy đủ Mẫu 02A (Lãnh đạo quản lý) và Mẫu 02B (Đảng viên không giữ chức vụ) kèm bảng tự chấm điểm 100đ theo Quy định 366-QĐ/TW.",
+          thoiHan: "Trước 17h00 hôm nay",
+          yeuCau: "Các đồng chí chọn tên mình, nhập ưu điểm, khuyết điểm, giải pháp, tự chấm điểm từng tiêu chí và bấm Lưu Kết Quả Tự Kiểm Điểm.",
+          hoTro: `Link mở ứng dụng: ${urlOnline}`,
+          loiKet: "Kính đề nghị các đồng chí Đảng viên nghiêm túc thực hiện đúng tiến độ. Trân trọng!",
+          urgency: "urgent",
+          pack: "modern"
+        },
+        nhan_xet_cheo: {
+          kinhGui: "Toàn thể các đồng chí Đảng viên Chi bộ 2",
+          tieuDe: "[ĐÔN ĐỐC] Nhập góp ý, nhận xét chéo cho các đồng chí trong Chi bộ",
+          noiDung: "Để buổi họp kiểm điểm diễn ra chất lượng, thẳng thắn và tiết kiệm thời gian, đề nghị các đồng chí vào Tab 4 nhập nhận xét cho các đồng chí được phân công.",
+          thoiHan: "Trước 11h30 ngày mai",
+          yeuCau: "Sau khi nhập xong nội dung ưu điểm, hạn chế, đề nghị, đồng chí bấm 'Lưu Nhận Xét' để hệ thống tự động đồng bộ về Ban Chi ủy.",
+          hoTro: `Truy cập ngay: ${urlOnline}`,
+          loiKet: "Trân trọng cảm ơn các đồng chí!",
+          urgency: "urgent",
+          pack: "standard"
+        },
+        bo_phieu_kin: {
+          kinhGui: "Các đồng chí Đảng viên chính thức Chi bộ 2",
+          tieuDe: "[HỎA TỐC] Mời tham gia Bỏ Phiếu Kín Điện Tử xếp loại chất lượng năm 2026",
+          noiDung: "Ban Chi ủy Chi bộ 2 đã mở Hòm phiếu kín điện tử cho Tập thể Chi bộ và 12 đồng chí Đảng viên. Lưu ý tỷ lệ Hoàn thành xuất sắc nhiệm vụ tối đa 20% số đảng viên hoàn thành tốt.",
+          thoiHan: "Ngay trong buổi họp hôm nay",
+          yeuCau: "Các đồng chí vào Tab 5 (Bỏ Phiếu Kín Điện Tử), chọn mức xếp loại và bấm Gửi Phiếu Bầu.",
+          hoTro: `Link bỏ phiếu: ${urlOnline}`,
+          loiKet: "Trân trọng cảm ơn các đồng chí!",
+          urgency: "critical",
+          pack: "urgent"
+        },
+        phieu_bo_sung: {
+          kinhGui: "Toàn thể các đồng chí Đảng viên Chi bộ 2",
+          tieuDe: `[NHẮC VIỆC] Nộp Phiếu Bổ Sung Hồ Sơ Đảng Viên năm ${yyyy}`,
+          noiDung: "Hệ thống đã tích hợp sẵn Phiếu bổ sung hồ sơ đảng viên tại Tab 7 (Mẫu Biểu Kiểm Điểm), điền sẵn thông tin cơ bản và chữ 'K' cho các mục không thay đổi.",
+          thoiHan: "Trước 17h00 ngày mai",
+          yeuCau: "Các đồng chí vào Tab 7 tải phiếu của mình, rà soát lại các mục thay đổi trong năm (nếu có), ký tên và gửi lại Phó Bí thư tổng hợp.",
+          hoTro: `Tải phiếu tại Tab 7 trên: ${urlOnline}`,
+          loiKet: "Trân trọng cảm ơn các đồng chí!",
+          urgency: "important",
+          pack: "modern"
+        },
+        gui_link_qr: {
+          kinhGui: "Toàn thể các đồng chí Đảng viên Chi bộ 2",
+          tieuDe: `[CHIA SẺ] Đường link & Mã QR truy cập Ứng dụng Kiểm điểm Chi bộ 2 (v${APP_VERSION})`,
+          noiDung: "Gửi các đồng chí đường link phiên bản mới nhất của Ứng dụng Kiểm điểm Chi bộ 2 VietinBank Bảo Lộc (hỗ trợ tự kiểm điểm, nhận xét chéo đồng bộ tự động, bỏ phiếu kín và xuất biểu mẫu chuẩn NĐ 30).",
+          thoiHan: "Áp dụng ngay từ hôm nay",
+          yeuCau: "Các đồng chí bấm trực tiếp vào link bên dưới hoặc quét mã QR để sử dụng trên điện thoại / máy tính.",
+          hoTro: `Link Online 24/7: ${urlOnline}`,
+          loiKet: "Trân trọng cảm ơn các đồng chí!",
+          urgency: "normal",
+          pack: "energy"
+        },
+        chuc_mung_xeploai: {
+          kinhGui: "Toàn thể các đồng chí Đảng viên Chi bộ 2",
+          tieuDe: `[VINH DANH] Thông báo kết quả Hội nghị kiểm điểm & Xếp loại Chi bộ 2 năm ${yyyy}`,
+          noiDung: "Hội nghị kiểm điểm cuối năm của Chi bộ 2 đã diễn ra thành công tốt đẹp với tinh thần dân chủ, đoàn kết, thẳng thắn và hoàn thành 100% chương trình đề ra.",
+          thoiHan: "Hoàn thành đúng tiến độ Đảng ủy giao",
+          yeuCau: "Ban Chi ủy sẽ hoàn thiện Biên bản, Tờ trình và Hồ sơ trình Ban Thường vụ Đảng ủy VietinBank Chi nhánh Bảo Lộc phê duyệt.",
+          hoTro: "Các đồng chí có thể tải lại Bản kiểm điểm của mình tại Tab 3 hoặc Tab 7.",
+          loiKet: "Chúc Hội nghị Chi bộ 2 thành công tốt đẹp! Trân trọng.",
+          urgency: "normal",
+          pack: "energy"
+        }
+      };
+    }
+
+    let notifyCurrentPackKey = 'standard';
+    let notifyCurrentUrgency = 'important';
+    let notifyCurrentViewTab = 'chat';
+    let notifyRawGeneratedText = '';
+
+    function initNotificationBuilderView() {
+      renderDanhSachMauLuu();
+      const nd = document.getElementById('noiDungNotify');
+      if (nd && !nd.value.trim()) {
+        try {
+          const draft = JSON.parse(localStorage.getItem('chibo2_notify_draft') || 'null');
+          if (draft && draft.noiDung) {
+            document.getElementById('kinhGuiNotify').value = draft.kinhGui || '';
+            document.getElementById('tieuDeNotify').value = draft.tieuDe || '';
+            document.getElementById('noiDungNotify').value = draft.noiDung || '';
+            document.getElementById('thoiHanNotify').value = draft.thoiHan || '';
+            document.getElementById('yeuCauNotify').value = draft.yeuCau || '';
+            document.getElementById('hoTroNotify').value = draft.hoTro || '';
+            if (draft.loiKet) document.getElementById('loiKetNotify').value = draft.loiKet;
+            if (draft.urgency) chonMucDoKhanNotify(draft.urgency);
+            if (draft.pack) chonGoiIconNotify(draft.pack);
+            capNhatTinNhanNotify();
+            return;
+          }
+        } catch(e) {}
+        apDungMauNotify('hop_chibo');
+      } else {
+        capNhatTinNhanNotify();
+      }
+    }
+
+    function chonGoiIconNotify(packKey, el) {
+      notifyCurrentPackKey = packKey;
+      document.querySelectorAll('#notificationBuilderSection .style-option').forEach(item => item.classList.remove('active'));
+      if (el) {
+        el.classList.add('active');
+      } else {
+        const target = document.querySelector(`#notificationBuilderSection .style-option[data-pack="${packKey}"]`);
+        if (target) target.classList.add('active');
+      }
+      capNhatTinNhanNotify();
+    }
+
+    function chonMucDoKhanNotify(level, el) {
+      notifyCurrentUrgency = level;
+      document.querySelectorAll('#notificationBuilderSection .urgency-btn').forEach(b => b.classList.remove('active'));
+      if (el) {
+        el.classList.add('active');
+      } else {
+        const target = document.querySelector(`#notificationBuilderSection .urgency-btn[data-urgency="${level}"]`);
+        if (target) target.classList.add('active');
+      }
+      capNhatTinNhanNotify();
+    }
+
+    function dienNhanhNotify(fieldId, val) {
+      const input = document.getElementById(fieldId);
+      if (!input) return;
+      input.value = val;
+      capNhatTinNhanNotify();
+      showToast(`Đã chọn: "${val}"`, 'success');
+    }
+
+    function apDungMauNotify(key) {
+      const presets = getChiBo2NotifyPresets();
+      const preset = presets[key];
+      if (!preset) return;
+      document.getElementById('kinhGuiNotify').value = preset.kinhGui || '';
+      document.getElementById('tieuDeNotify').value = preset.tieuDe || '';
+      document.getElementById('noiDungNotify').value = preset.noiDung || '';
+      document.getElementById('thoiHanNotify').value = preset.thoiHan || '';
+      document.getElementById('yeuCauNotify').value = preset.yeuCau || '';
+      document.getElementById('hoTroNotify').value = preset.hoTro || '';
+      if (preset.loiKet) document.getElementById('loiKetNotify').value = preset.loiKet;
+
+      document.querySelectorAll('#notificationBuilderSection .preset-btn').forEach(btn => btn.classList.remove('active'));
+      const matchedBtn = document.querySelector(`#notificationBuilderSection .preset-btn[onclick*="'${key}'"]`);
+      if (matchedBtn) matchedBtn.classList.add('active');
+
+      if (preset.urgency) chonMucDoKhanNotify(preset.urgency);
+      if (preset.pack) chonGoiIconNotify(preset.pack);
+      capNhatTinNhanNotify();
+    }
+
+    function capNhatTinNhanNotify(showFeedback = false) {
+      const kinhGui = document.getElementById("kinhGuiNotify").value.trim();
+      const tieuDe = document.getElementById("tieuDeNotify").value.trim();
+      const noiDung = document.getElementById("noiDungNotify").value.trim();
+      const thoiHan = document.getElementById("thoiHanNotify").value.trim();
+      const yeuCau = document.getElementById("yeuCauNotify").value.trim();
+      const hoTro = document.getElementById("hoTroNotify").value.trim();
+      const loiKet = document.getElementById("loiKetNotify").value;
+      const pack = NOTIFY_ICON_PACKS[notifyCurrentPackKey] || NOTIFY_ICON_PACKS.standard;
+
+      let ketQua = "";
+      let htmlChat = "";
+      let urgencyTag = "";
+      let urgencyHtmlBadge = "";
+      if (notifyCurrentUrgency === 'critical') {
+        urgencyTag = "[HỎA TỐC] ";
+        urgencyHtmlBadge = `<span style="background:#fee2e2; color:#b91c1c; border:1px solid #f87171; padding:2px 8px; border-radius:4px; font-size:11px; font-weight:800;">🚨 HỎA TỐC</span>`;
+      } else if (notifyCurrentUrgency === 'urgent') {
+        urgencyTag = "[THƯỢNG KHẨN] ";
+        urgencyHtmlBadge = `<span style="background:#fef3c7; color:#b45309; border:1px solid #fcd34d; padding:2px 8px; border-radius:4px; font-size:11px; font-weight:800;">⚡ THƯỢNG KHẨN</span>`;
+      } else if (notifyCurrentUrgency === 'important') {
+        urgencyTag = "[QUAN TRỌNG] ";
+        urgencyHtmlBadge = `<span style="background:#e0f2fe; color:#0369a1; border:1px solid #7dd3fc; padding:2px 8px; border-radius:4px; font-size:11px; font-weight:800;">📌 QUAN TRỌNG</span>`;
+      }
+
+      if (tieuDe || urgencyTag) {
+        let cleanTieuDe = tieuDe;
+        if (urgencyTag && cleanTieuDe.startsWith(urgencyTag.trim())) {
+          cleanTieuDe = cleanTieuDe.replace(urgencyTag.trim(), '').trim();
+        }
+        const displayTitle = cleanTieuDe ? `${urgencyTag}${cleanTieuDe}` : `${urgencyTag}THÔNG BÁO CHI BỘ 2`;
+        const prefix = displayTitle.startsWith(pack.tieuDe) ? '' : `${pack.tieuDe} `;
+        ketQua += `${prefix}${displayTitle}\n\n`;
+        htmlChat += `<div style="font-weight:800; color:#003366; font-size:15px; margin-bottom:10px; display:flex; align-items:center; flex-wrap:wrap; gap:6px;">${urgencyHtmlBadge} <span>${prefix}${displayTitle}</span></div>`;
+      }
+      if (kinhGui) {
+        ketQua += `${pack.kinhGui} Kính gửi: ${kinhGui},\n\n`;
+        htmlChat += `<div><strong>${pack.kinhGui} Kính gửi:</strong> ${kinhGui},</div><br>`;
+      }
+      if (noiDung) {
+        ketQua += `${noiDung}\n\n`;
+        htmlChat += `<div>${noiDung.replace(/\n/g, '<br>')}</div><br>`;
+      }
+      if (thoiHan) {
+        ketQua += `${pack.thoiHan} Thời hạn: ${thoiHan}.\n\n`;
+        htmlChat += `<div style="background:#fffbeb; padding:8px 12px; border-radius:6px; border-left:3px solid #f59e0b; margin:6px 0;"><strong>${pack.thoiHan} Thời hạn:</strong> <span style="color:#b45309; font-weight:700;">${thoiHan}</span></div><br>`;
+      }
+      if (yeuCau) {
+        const prefix = yeuCau.startsWith(pack.yeuCau) ? '' : `${pack.yeuCau} `;
+        ketQua += `${prefix}${yeuCau}\n\n`;
+        htmlChat += `<div><strong>${pack.yeuCau} Yêu cầu:</strong> ${yeuCau.replace(new RegExp(`^${pack.yeuCau}\\s*`), '')}</div><br>`;
+      }
+      if (hoTro) {
+        const prefix = hoTro.startsWith(pack.hoTro) ? '' : `${pack.hoTro} `;
+        ketQua += `${prefix}${hoTro}\n\n`;
+        htmlChat += `<div style="color:#475569; font-size:13.5px;"><em>${prefix}${hoTro.replace(new RegExp(`^${pack.hoTro}\\s*`), '')}</em></div><br>`;
+      }
+      if (loiKet && loiKet !== 'none') {
+        ketQua += `${loiKet}`;
+        htmlChat += `<div style="font-style:italic; color:#334155; margin-top:8px;">${loiKet}</div>`;
+      }
+
+      notifyRawGeneratedText = ketQua;
+      const rawOutput = document.getElementById("rawOutputNotify");
+      if (rawOutput) rawOutput.value = ketQua;
+      const chatBubble = document.getElementById("chatBubbleNotify");
+      if (chatBubble) {
+        chatBubble.innerHTML = htmlChat || '<span style="color:#94a3b8; font-style:italic;">Chưa có nội dung. Vui lòng nhập thông tin bên trái để xem kết quả...</span>';
+      }
+      demThongKeNotify(ketQua);
+
+      try {
+        localStorage.setItem('chibo2_notify_draft', JSON.stringify({
+          kinhGui, tieuDe, noiDung, thoiHan, yeuCau, hoTro, loiKet,
+          urgency: notifyCurrentUrgency, pack: notifyCurrentPackKey
+        }));
+      } catch(e) {}
+
+      if (showFeedback) showToast("✅ Đã cập nhật lại tin nhắn!", "success");
+    }
+
+    function dongBoRawNotify() {
+      const rawText = document.getElementById("rawOutputNotify").value;
+      notifyRawGeneratedText = rawText;
+      demThongKeNotify(rawText);
+      const chatBubble = document.getElementById("chatBubbleNotify");
+      if (chatBubble) chatBubble.innerHTML = `<div>${rawText.replace(/\n/g, '<br>')}</div>`;
+    }
+
+    function demThongKeNotify(text) {
+      if (!text) {
+        document.getElementById("statCharsNotify").innerText = "0";
+        document.getElementById("statWordsNotify").innerText = "0";
+        document.getElementById("statLinesNotify").innerText = "0";
+        document.getElementById("statReadingTimeNotify").innerText = "~0s";
+        return;
+      }
+      const chars = text.length;
+      const words = text.trim().split(/\s+/).filter(w => w.length > 0).length;
+      const lines = text.split('\n').length;
+      const readingSeconds = Math.max(1, Math.round((words / 200) * 60));
+      document.getElementById("statCharsNotify").innerText = chars.toLocaleString();
+      document.getElementById("statWordsNotify").innerText = words.toLocaleString();
+      document.getElementById("statLinesNotify").innerText = lines.toLocaleString();
+      document.getElementById("statReadingTimeNotify").innerText = `~${readingSeconds}s`;
+    }
+
+    function chuyenTabNotify(type) {
+      notifyCurrentViewTab = type;
+      const tabChatBtn = document.getElementById("tabChatBtnNotify");
+      const tabRawBtn = document.getElementById("tabRawBtnNotify");
+      const chatContainer = document.getElementById("chatViewContainerNotify");
+      const rawContainer = document.getElementById("rawViewContainerNotify");
+      if (type === 'chat') {
+        tabChatBtn.classList.add('active'); tabRawBtn.classList.remove('active');
+        chatContainer.classList.remove('hidden'); rawContainer.classList.add('hidden');
+      } else {
+        tabChatBtn.classList.remove('active'); tabRawBtn.classList.add('active');
+        chatContainer.classList.add('hidden'); rawContainer.classList.remove('hidden');
+      }
+    }
+
+    function copyTextNotify() {
+      const rawOutput = document.getElementById("rawOutputNotify");
+      const textToCopy = rawOutput ? rawOutput.value : notifyRawGeneratedText;
+      if (!textToCopy || !textToCopy.trim()) {
+        showToast("Vui lòng nhập nội dung trước khi sao chép!", "warning");
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textToCopy).then(() => {
+          showToast("✅ Đã sao chép tin nhắn! Sẵn sàng dán vào Zalo/Teams", "success");
+        }).catch(() => fallbackCopyNotify(textToCopy));
+      } else {
+        fallbackCopyNotify(textToCopy);
+      }
+    }
+
+    function fallbackCopyNotify(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.left = "-9999px";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      try { document.execCommand('copy'); showToast("✅ Đã sao chép tin nhắn!", "success"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function xuatTheAnhNotify(copyToClipboard = false) {
+      const rawOutput = document.getElementById("rawOutputNotify");
+      const rawText = rawOutput ? rawOutput.value : notifyRawGeneratedText;
+      if (!rawText || !rawText.trim()) { showToast("Vui lòng nhập nội dung trước khi xuất thẻ ảnh!", "warning"); return; }
+
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      const width = 1000, padding = 50, contentWidth = width - (padding * 2);
+
+      const tieuDe = document.getElementById("tieuDeNotify").value.trim() || "THÔNG BÁO CHI BỘ 2";
+      const kinhGui = document.getElementById("kinhGuiNotify").value.trim();
+      const noiDung = document.getElementById("noiDungNotify").value.trim();
+      const thoiHan = document.getElementById("thoiHanNotify").value.trim();
+      const yeuCau = document.getElementById("yeuCauNotify").value.trim();
+      const hoTro = document.getElementById("hoTroNotify").value.trim();
+      const loiKet = document.getElementById("loiKetNotify").value;
+      const pack = NOTIFY_ICON_PACKS[notifyCurrentPackKey] || NOTIFY_ICON_PACKS.standard;
+
+      function wrapCanvasText(context, text, maxWidth) {
+        if (!text) return [];
+        const lines = [];
+        for (let p of text.split('\n')) {
+          if (!p.trim()) { lines.push(''); continue; }
+          const words = p.split(' ');
+          let cur = words[0];
+          for (let i = 1; i < words.length; i++) {
+            if (context.measureText(cur + " " + words[i]).width < maxWidth) cur += " " + words[i];
+            else { lines.push(cur); cur = words[i]; }
+          }
+          lines.push(cur);
+        }
+        return lines;
+      }
+
+      ctx.font = "22px 'Inter', sans-serif";
+      const noiDungLines = wrapCanvasText(ctx, noiDung, contentWidth - 30);
+      const yeuCauLines = wrapCanvasText(ctx, yeuCau ? `${pack.yeuCau} Yêu cầu: ${yeuCau}` : '', contentWidth - 30);
+      const hoTroLines = wrapCanvasText(ctx, hoTro ? `${pack.hoTro} ${hoTro}` : '', contentWidth - 30);
+
+      let estHeight = 230;
+      if (kinhGui) estHeight += 55;
+      estHeight += (noiDungLines.length * 36) + 25;
+      if (thoiHan) estHeight += 95;
+      if (yeuCau) estHeight += (yeuCauLines.length * 35) + 20;
+      if (hoTro) estHeight += (hoTroLines.length * 32) + 20;
+      if (loiKet && loiKet !== 'none') estHeight += 60;
+      estHeight += 80;
+
+      canvas.width = width;
+      canvas.height = Math.max(estHeight, 680);
+
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, width, canvas.height);
+      ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 2; ctx.strokeRect(1, 1, width - 2, canvas.height - 2);
+
+      const grad = ctx.createLinearGradient(0, 0, width, 130);
+      grad.addColorStop(0, "#003366"); grad.addColorStop(1, "#0055a5");
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, width, 125);
+      ctx.fillStyle = "#b30000"; ctx.fillRect(0, 125, width, 5);
+
+      ctx.fillStyle = "#ffffff"; ctx.font = "bold 20px 'Inter', sans-serif";
+      ctx.fillText("ĐẢNG BỘ VIETINBANK CHI NHÁNH BẢO LỘC — CHI BỘ 2", padding, 46);
+      ctx.font = "14px 'Inter', sans-serif"; ctx.fillStyle = "rgba(255,255,255,0.85)";
+      ctx.fillText("HỆ THỐNG THÔNG BÁO ĐIỀU HÀNH SINH HOẠT & KIỂM ĐIỂM ĐẢNG VIÊN", padding, 72);
+
+      if (notifyCurrentUrgency !== 'normal') {
+        let badgeText = "QUAN TRỌNG", badgeBg = "#0284c7";
+        if (notifyCurrentUrgency === 'critical') { badgeText = "HỎA TỐC"; badgeBg = "#dc2626"; }
+        if (notifyCurrentUrgency === 'urgent') { badgeText = "THƯỢNG KHẨN"; badgeBg = "#d97706"; }
+        ctx.fillStyle = badgeBg;
+        ctx.beginPath(); ctx.roundRect(width - padding - 150, 42, 150, 36, 18); ctx.fill();
+        ctx.fillStyle = "#ffffff"; ctx.font = "bold 14px 'Inter', sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(badgeText, width - padding - 75, 65); ctx.textAlign = "left";
+      }
+
+      let currentY = 175;
+      ctx.fillStyle = "#003366"; ctx.font = "bold 26px 'Inter', sans-serif";
+      for (let l of wrapCanvasText(ctx, `${pack.tieuDe} ${tieuDe.toUpperCase()}`, contentWidth)) {
+        ctx.fillText(l, padding, currentY); currentY += 36;
+      }
+      currentY += 10;
+
+      if (kinhGui) {
+        ctx.fillStyle = "#1e293b"; ctx.font = "bold 22px 'Inter', sans-serif";
+        ctx.fillText(`${pack.kinhGui} Kính gửi: ${kinhGui}`, padding, currentY); currentY += 45;
+      }
+
+      ctx.fillStyle = "#334155"; ctx.font = "22px 'Inter', sans-serif";
+      for (let l of noiDungLines) { ctx.fillText(l, padding, currentY); currentY += 34; }
+      currentY += 15;
+
+      if (thoiHan) {
+        ctx.fillStyle = "#fffbeb"; ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(padding, currentY, contentWidth, 64, 8); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#b45309"; ctx.font = "bold 21px 'Inter', sans-serif";
+        ctx.fillText(`${pack.thoiHan} THỜI HẠN: ${thoiHan}`, padding + 18, currentY + 40);
+        currentY += 90;
+      }
+
+      if (yeuCau) {
+        ctx.fillStyle = "#1e293b"; ctx.font = "bold 21px 'Inter', sans-serif";
+        for (let l of yeuCauLines) { ctx.fillText(l, padding, currentY); currentY += 34; }
+        currentY += 15;
+      }
+
+      if (hoTro) {
+        ctx.fillStyle = "#64748b"; ctx.font = "italic 20px 'Inter', sans-serif";
+        for (let l of hoTroLines) { ctx.fillText(l, padding, currentY); currentY += 32; }
+        currentY += 15;
+      }
+
+      if (loiKet && loiKet !== 'none') {
+        ctx.fillStyle = "#475569"; ctx.font = "italic bold 21px 'Inter', sans-serif";
+        ctx.fillText(loiKet, padding, currentY);
+      }
+
+      const footerY = canvas.height - 35;
+      ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(padding, footerY - 18); ctx.lineTo(width - padding, footerY - 18); ctx.stroke();
+      ctx.fillStyle = "#94a3b8"; ctx.font = "14px 'Inter', sans-serif";
+      const now = new Date();
+      ctx.fillText(`Thời gian tạo: ${now.getHours()}h${String(now.getMinutes()).padStart(2,'0')} ngày ${now.getDate()}/${now.getMonth()+1}/${now.getFullYear()}`, padding, footerY);
+      ctx.textAlign = "right"; ctx.fillText("Chi bộ 2 • VietinBank CN Bảo Lộc", width - padding, footerY); ctx.textAlign = "left";
+
+      canvas.toBlob(blob => {
+        if (copyToClipboard && navigator.clipboard && navigator.clipboard.write) {
+          navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).then(() => {
+            showToast("✅ Đã sao chép Thẻ Ảnh vào Clipboard! (Dán Ctrl+V vào Zalo)", "success");
+          }).catch(() => taiBlobNotify(blob, tieuDe));
+        } else {
+          taiBlobNotify(blob, tieuDe);
+        }
+      }, 'image/png');
+
+      function taiBlobNotify(b, title) {
+        const link = document.createElement('a');
+        link.download = `Thong_Bao_ChiBo2_${title.replace(/[^a-zA-Z0-9_\u00C0-\u024F\u1EA0-\u1EF9]/g, '_')}.png`;
+        link.href = URL.createObjectURL(b); link.click(); URL.revokeObjectURL(link.href);
+        showToast("✅ Đã tải Thẻ Ảnh PNG về máy!", "success");
+      }
+    }
+
+    function moZaloWebNotify() { copyTextNotify(); window.open('https://chat.zalo.me/', '_blank'); }
+
+    function guiQuaEmailNotify() {
+      const tieuDe = document.getElementById("tieuDeNotify").value.trim() || "Thông báo Chi bộ 2 VietinBank CN Bảo Lộc";
+      const rawOutput = document.getElementById("rawOutputNotify");
+      const rawText = rawOutput ? rawOutput.value : notifyRawGeneratedText;
+      window.location.href = `mailto:?subject=${encodeURIComponent(tieuDe)}&body=${encodeURIComponent(rawText)}`;
+    }
+
+    function taiFileTxtNotify() {
+      const rawOutput = document.getElementById("rawOutputNotify");
+      const rawText = rawOutput ? rawOutput.value : notifyRawGeneratedText;
+      const tieuDe = document.getElementById("tieuDeNotify").value.trim() || "Thong_Bao_Chi_Bo_2";
+      const blob = new Blob([rawText], { type: "text/plain;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `${tieuDe.replace(/[^a-zA-Z0-9_\u00C0-\u024F\u1EA0-\u1EF9]/g, '_')}.txt`;
+      link.click(); URL.revokeObjectURL(link.href);
+      showToast("✅ Đã tải file văn bản .txt!", "success");
+    }
+
+    function lamMoiFormNotify() {
+      if (!confirm("Bạn có chắc chắn muốn xóa sạch nội dung để soạn tin nhắn mới?")) return;
+      document.getElementById("kinhGuiNotify").value = "";
+      document.getElementById("tieuDeNotify").value = "";
+      document.getElementById("noiDungNotify").value = "";
+      document.getElementById("thoiHanNotify").value = "";
+      document.getElementById("yeuCauNotify").value = "";
+      document.getElementById("hoTroNotify").value = "";
+      document.getElementById("loiKetNotify").value = "Trân trọng cảm ơn các đồng chí!";
+      chonMucDoKhanNotify('normal');
+      chonGoiIconNotify('standard');
+      capNhatTinNhanNotify();
+      showToast("Đã làm mới form soạn thảo!", "success");
+    }
+
+    function luuBanMauMoiNotify() {
+      const tieuDe = document.getElementById("tieuDeNotify").value.trim() || "Mẫu Chi bộ 2";
+      const kinhGui = document.getElementById("kinhGuiNotify").value.trim();
+      const noiDung = document.getElementById("noiDungNotify").value.trim();
+      const thoiHan = document.getElementById("thoiHanNotify").value.trim();
+      const yeuCau = document.getElementById("yeuCauNotify").value.trim();
+      const hoTro = document.getElementById("hoTroNotify").value.trim();
+      const loiKet = document.getElementById("loiKetNotify").value;
+      if (!noiDung) { showToast("Vui lòng nhập nội dung chính trước khi lưu mẫu!", "warning"); return; }
+
+      let saved = [];
+      try { saved = JSON.parse(localStorage.getItem('chibo2_notify_saved_presets') || '[]'); } catch(e) { saved = []; }
+      saved.unshift({
+        id: 'cb2_' + Date.now(), title: tieuDe, date: new Date().toLocaleDateString('vi-VN'),
+        kinhGui, tieuDe, noiDung, thoiHan, yeuCau, hoTro, loiKet,
+        urgency: notifyCurrentUrgency, pack: notifyCurrentPackKey
+      });
+      localStorage.setItem('chibo2_notify_saved_presets', JSON.stringify(saved.slice(0, 15)));
+      renderDanhSachMauLuu();
+      showToast("✅ Đã lưu mẫu tin nhắn cá nhân!", "success");
+    }
+
+    function renderDanhSachMauLuu() {
+      const list = document.getElementById('savedPresetsListNotify');
+      const countBadge = document.getElementById('savedPresetsCountNotify');
+      if (!list) return;
+      let saved = [];
+      try { saved = JSON.parse(localStorage.getItem('chibo2_notify_saved_presets') || '[]'); } catch(e) { saved = []; }
+      if (countBadge) countBadge.textContent = `${saved.length} mẫu`;
+      if (saved.length === 0) {
+        list.innerHTML = '<p class="italic text-center py-2">Chưa có mẫu lưu riêng nào.</p>';
+        return;
+      }
+      list.innerHTML = saved.map(item => `
+        <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-lg flex items-center justify-between gap-2">
+          <div class="min-w-0 flex-1 cursor-pointer" onclick="apDungMauDaLuuNotify('${item.id}')">
+            <div class="font-bold text-slate-800 truncate">${item.title}</div>
+            <div class="text-[10px] text-slate-400">Lưu ngày ${item.date}</div>
+          </div>
+          <button type="button" onclick="xoaMauDaLuuNotify('${item.id}')" class="text-rose-500 hover:text-rose-700 px-2 py-1 text-xs" title="Xóa mẫu">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function apDungMauDaLuuNotify(id) {
+      let saved = [];
+      try { saved = JSON.parse(localStorage.getItem('chibo2_notify_saved_presets') || '[]'); } catch(e) { saved = []; }
+      const item = saved.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById('kinhGuiNotify').value = item.kinhGui || '';
+      document.getElementById('tieuDeNotify').value = item.tieuDe || '';
+      document.getElementById('noiDungNotify').value = item.noiDung || '';
+      document.getElementById('thoiHanNotify').value = item.thoiHan || '';
+      document.getElementById('yeuCauNotify').value = item.yeuCau || '';
+      document.getElementById('hoTroNotify').value = item.hoTro || '';
+      if (item.loiKet) document.getElementById('loiKetNotify').value = item.loiKet;
+      if (item.urgency) chonMucDoKhanNotify(item.urgency);
+      if (item.pack) chonGoiIconNotify(item.pack);
+      capNhatTinNhanNotify();
+      showToast("Đã nạp mẫu đã lưu!", "success");
+    }
+
+    function xoaMauDaLuuNotify(id) {
+      let saved = [];
+      try { saved = JSON.parse(localStorage.getItem('chibo2_notify_saved_presets') || '[]'); } catch(e) { saved = []; }
+      saved = saved.filter(x => x.id !== id);
+      localStorage.setItem('chibo2_notify_saved_presets', JSON.stringify(saved));
+      renderDanhSachMauLuu();
     }
 
   </script>
