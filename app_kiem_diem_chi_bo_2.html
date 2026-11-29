@@ -619,6 +619,11 @@
           <i class="fa-solid fa-bullhorn text-orange-300"></i>
           <span>8. Tin Nhắn Emoji</span>
         </button>
+        <button onclick="switchTab('tab-periodic-reports')" id="btn-tab-periodic-reports"
+          class="nav-tab nav-tab-3d py-2 px-3.5 text-xs sm:text-sm flex items-center gap-2 whitespace-nowrap">
+          <i class="fa-solid fa-calendar-days text-lime-300"></i>
+          <span>9. Báo Cáo Tháng/Quý & NQ</span>
+        </button>
       </div>
     </div>
   </header>
@@ -2241,6 +2246,181 @@
       </div>
     </section>
 
+    <!-- TAB 9: BÁO CÁO THÁNG, BÁO CÁO GIÁM SÁT QUÝ & NGHỊ QUYẾT CHI BỘ -->
+    <section id="tab-periodic-reports" class="tab-pane hidden space-y-6">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-vtb-navy flex items-center gap-2">
+              <i class="fa-solid fa-calendar-days text-emerald-600"></i>
+              <span>Báo Cáo Tháng, Giám Sát Quý & Nghị Quyết Chi Bộ 2 (Chuẩn Đảng)</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-1">Tích hợp khung chuẩn Hướng dẫn 12-HD/BTCTW, Quy định 22-QĐ/TW và thể thức Nghị định 30/2020/NĐ-CP. Hỗ trợ kế thừa kỳ trước để chỉ sửa 20% nội dung mới.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="clonePreviousPeriodicData()" class="px-3 py-2 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 rounded-lg text-xs font-bold flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-copy"></i>
+              <span>Kế thừa kỳ trước</span>
+            </button>
+            <button type="button" onclick="resetPeriodicToOfficialTemplate()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 rounded-lg text-xs font-bold flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-wand-magic-sparkles text-blue-600"></i>
+              <span>Nạp khung chuẩn mới</span>
+            </button>
+            <button type="button" onclick="savePeriodicData(true)" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 transition shadow-sm">
+              <i class="fa-solid fa-floppy-disk"></i>
+              <span>Lưu Kỳ Này</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- THÔNG TIN CHUNG KỲ BÁO CÁO -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs">
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Tháng báo cáo:</label>
+            <select id="pr-month" onchange="savePeriodicData(false)" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 font-bold text-vtb-navy bg-white">
+              <option value="1">Tháng 01</option><option value="2">Tháng 02</option><option value="3">Tháng 03</option>
+              <option value="4">Tháng 04</option><option value="5">Tháng 05</option><option value="6">Tháng 06</option>
+              <option value="7">Tháng 07</option><option value="8">Tháng 08</option><option value="9">Tháng 09</option>
+              <option value="10">Tháng 10</option><option value="11" selected>Tháng 11</option><option value="12">Tháng 12</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Quý giám sát:</label>
+            <select id="pr-quarter" onchange="savePeriodicData(false)" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 font-bold text-vtb-navy bg-white">
+              <option value="I">Quý I</option><option value="II">Quý II</option>
+              <option value="III">Quý III</option><option value="IV" selected>Quý IV</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Năm:</label>
+            <input type="text" id="pr-year" value="2026" oninput="savePeriodicData(false)" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 font-bold text-vtb-navy bg-white">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Ngày họp / ký:</label>
+            <input type="text" id="pr-date" value="28/11/2026" oninput="savePeriodicData(false)" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 font-semibold bg-white" placeholder="DD/MM/YYYY">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Số văn bản:</label>
+            <input type="text" id="pr-doc-num" value="11" oninput="savePeriodicData(false)" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 font-semibold bg-white" placeholder="VD: 11">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-600 mb-1">Tỷ lệ biểu quyết (%):</label>
+            <input type="text" id="pr-vote-pct" value="100" oninput="savePeriodicData(false)" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 font-bold text-emerald-700 bg-white">
+          </div>
+        </div>
+
+        <!-- CHỌN LOẠI HỒ SƠ ĐỊNH KỲ -->
+        <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+          <button type="button" id="pr-subbtn-nq" onclick="switchPeriodicSubTab('nq')" class="px-4 py-2 rounded-lg text-xs font-extrabold bg-vtb-navy text-white shadow-sm transition flex items-center gap-2">
+            <span>📜</span> 1. Nghị Quyết Chi Bộ Hàng Tháng (HD 12-HD/BTCTW)
+          </button>
+          <button type="button" id="pr-subbtn-bc" onclick="switchPeriodicSubTab('bc')" class="px-4 py-2 rounded-lg text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-2">
+            <span>📊</span> 2. Báo Cáo Hoạt Động Chi Bộ Hàng Tháng
+          </button>
+          <button type="button" id="pr-subbtn-ktgs" onclick="switchPeriodicSubTab('ktgs')" class="px-4 py-2 rounded-lg text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-2">
+            <span>🔍</span> 3. Báo Cáo Kiểm Tra, Giám Sát Hàng Quý (QĐ 22-QĐ/TW)
+          </button>
+        </div>
+
+        <!-- KHỐI 1: NGHỊ QUYẾT CHI BỘ HÀNG THÁNG -->
+        <div id="pr-pane-nq" class="space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">I.1. Công tác chính trị, tư tưởng tháng qua:</label>
+              <textarea id="pr-nq-cttt" rows="3" oninput="savePeriodicData(false)" class="w-full border border-slate-300 rounded-lg p-2.5"></textarea>
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">I.2. Thực hiện nhiệm vụ chính trị / chuyên môn VietinBank:</label>
+              <textarea id="pr-nq-chuyenmon" rows="3" oninput="savePeriodicData(false)" class="w-full border border-slate-300 rounded-lg p-2.5"></textarea>
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">I.3. Công tác xây dựng Đảng (sinh hoạt, đảng phí, phát triển ĐV):</label>
+              <textarea id="pr-nq-xddang" rows="3" oninput="savePeriodicData(false)" class="w-full border border-slate-300 rounded-lg p-2.5"></textarea>
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">I.4. Hạn chế, khuyết điểm chính & nguyên nhân:</label>
+              <textarea id="pr-nq-hanche" rows="3" oninput="savePeriodicData(false)" class="w-full border border-slate-300 rounded-lg p-2.5"></textarea>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">II. Phương hướng, nhiệm vụ trọng tâm tháng tới (Chính trị tư tưởng, Chuyên môn KPI, Xây dựng Đảng):</label>
+            <textarea id="pr-nq-phuonghuong" rows="4" oninput="savePeriodicData(false)" class="w-full border border-slate-300 rounded-lg p-2.5 text-xs"></textarea>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" onclick="exportPeriodicDoc('nq')" class="px-5 py-2.5 bg-vtb-red hover:bg-red-800 text-white rounded-xl text-xs font-extrabold flex items-center gap-2 shadow transition">
+              <i class="fa-solid fa-file-word"></i>
+              <span>Xuất Word Nghị Quyết Tháng Chuẩn NĐ 30 (.doc)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- KHỐI 2: BÁO CÁO HOẠT ĐỘNG CHI BỘ HÀNG THÁNG -->
+        <div id="pr-pane-bc" class="hidden space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">II.1. Công tác lãnh đạo chính trị, tư tưởng:</label>
+              <textarea id="pr-bc-cttt" rows="3" oninput="savePeriodicData(false)" class="w-full border border-slate-300 rounded-lg p-2.5"></textarea>
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">II.2. Công tác xây dựng tổ chức đảng & đảng phí:</label>
+              <textarea id="pr-bc-xddang" rows="3" oninput="savePeriodicData(false)" class="w-full border border-slate-300 rounded-lg p-2.5"></textarea>
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">II.3. Lãnh đạo thực hiện nhiệm vụ chính trị / KPI kinh doanh:</label>
+              <textarea id="pr-bc-chuyenmon" rows="3" oninput="savePeriodicData(false)" class="w-full border border-slate-300 rounded-lg p-2.5"></textarea>
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">II.4. Lãnh đạo tổ chức chính trị - xã hội (Công đoàn, Đoàn TN):</label>
+              <textarea id="pr-bc-doanthe" rows="3" oninput="savePeriodicData(false)" class="w-full border border-slate-300 rounded-lg p-2.5"></textarea>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">III. Trọng tâm công tác tháng tới:</label>
+            <textarea id="pr-bc-trongtam" rows="4" oninput="savePeriodicData(false)" class="w-full border border-slate-300 rounded-lg p-2.5 text-xs"></textarea>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" onclick="exportPeriodicDoc('bc')" class="px-5 py-2.5 bg-vtb-navy hover:bg-blue-900 text-white rounded-xl text-xs font-extrabold flex items-center gap-2 shadow transition">
+              <i class="fa-solid fa-file-word"></i>
+              <span>Xuất Word Báo Cáo Tháng Chuẩn NĐ 30 (.doc)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- KHỐI 3: BÁO CÁO KIỂM TRA, GIÁM SÁT HÀNG QUÝ -->
+        <div id="pr-pane-ktgs" class="hidden space-y-4">
+          <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-3.5">
+            <label class="block text-xs font-bold text-vtb-navy mb-2">Chọn các đồng chí Đảng viên được kiểm tra / giám sát trong Quý:</label>
+            <div id="pr-ktgs-members-box" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 text-xs"></div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">II.1. Kết quả công tác kiểm tra (chấp hành & dấu hiệu vi phạm):</label>
+              <textarea id="pr-ktgs-kiemtra" rows="3" oninput="savePeriodicData(false)" class="w-full border border-slate-300 rounded-lg p-2.5"></textarea>
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">II.2. Kết quả công tác giám sát (thường xuyên, chuyên đề & tự kiểm tra):</label>
+              <textarea id="pr-ktgs-giamsat" rows="3" oninput="savePeriodicData(false)" class="w-full border border-slate-300 rounded-lg p-2.5"></textarea>
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">III. Đánh giá chung (Ưu điểm, hạn chế nếu có):</label>
+              <textarea id="pr-ktgs-danhgia" rows="3" oninput="savePeriodicData(false)" class="w-full border border-slate-300 rounded-lg p-2.5"></textarea>
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">IV. Phương hướng, nhiệm vụ kiểm tra, giám sát quý tới:</label>
+              <textarea id="pr-ktgs-phuonghuong" rows="3" oninput="savePeriodicData(false)" class="w-full border border-slate-300 rounded-lg p-2.5"></textarea>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" onclick="exportPeriodicDoc('ktgs')" class="px-5 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-extrabold flex items-center gap-2 shadow transition">
+              <i class="fa-solid fa-file-word"></i>
+              <span>Xuất Word Báo Cáo Giám Sát Quý Chuẩn NĐ 30 (.doc)</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
   </main>
 
   <!-- MODAL: MÃ QR CODE TRUY CẬP (ONLINE 24/7 & LAN NỘI BỘ) -->
@@ -3014,7 +3194,7 @@
     // ==========================================
     // HỆ THỐNG TỰ ĐỘNG CẬP NHẬT PHIÊN BẢN MỚI (AUTO-UPDATE)
     // ==========================================
-    const APP_VERSION = '2026.11.29.02';
+    const APP_VERSION = '2026.11.29.03';
 
     function checkForAppUpdate(manual = false) {
       if (!window.location.protocol.startsWith('http')) {
@@ -3286,6 +3466,9 @@
       }
       if (tabId === 'tab-emoji-notify') {
         initNotificationBuilderView();
+      }
+      if (tabId === 'tab-periodic-reports') {
+        initPeriodicReportsView();
       }
     }
 
@@ -9331,6 +9514,329 @@
       saved = saved.filter(x => x.id !== id);
       localStorage.setItem('chibo2_notify_saved_presets', JSON.stringify(saved));
       renderDanhSachMauLuu();
+    }
+
+    // ==========================================
+    // TAB 9: BÁO CÁO THÁNG, GIÁM SÁT QUÝ & NGHỊ QUYẾT CHI BỘ 2
+    // ==========================================
+    function getDefaultPeriodicData() {
+      const m = appData.meeting || {};
+      const dateStr = m.date || '28/11/2026';
+      const { dd, mm, yyyy } = parseMeetingDateParts(dateStr);
+      const curMonth = String(parseInt(mm, 10) || 11);
+      const qNum = Math.ceil((parseInt(curMonth, 10) || 11) / 3);
+      const qRoman = ['I', 'II', 'III', 'IV'][qNum - 1] || 'IV';
+      return {
+        month: curMonth,
+        quarter: qRoman,
+        year: yyyy,
+        date: `${dd}/${mm}/${yyyy}`,
+        docNum: mm,
+        votePct: '100',
+        nq: {
+          cttt: 'Chi bộ đã quán triệt, triển khai kịp thời các chủ trương, đường lối của Đảng, chính sách, pháp luật của Nhà nước và các văn bản chỉ đạo của Đảng ủy VietinBank Chi nhánh Bảo Lộc đến 100% đảng viên. Tình hình tư tưởng của đảng viên ổn định, vững vàng; không có biểu hiện suy thoái về tư tưởng chính trị, đạo đức, lối sống, "tự diễn biến", "tự chuyển hóa".',
+          chuyenmon: 'Lãnh đạo đảng viên, cán bộ hoàn thành tốt các chỉ tiêu kế hoạch kinh doanh VietinBank giao (Huy động vốn, Dư nợ tín dụng, Thu phí dịch vụ, kiểm soát chặt nợ xấu và an toàn tác nghiệp). Công tác phối hợp giữa các bộ phận và giữ gìn đoàn kết nội bộ tiếp tục được phát huy tốt.',
+          xddang: 'Duy trì nghiêm nền nếp sinh hoạt chi bộ định kỳ theo Hướng dẫn 12-HD/BTCTW; quản lý đảng viên chặt chẽ, thu nộp đảng phí đầy đủ, đúng hạn; thực hiện thường xuyên Chỉ thị 05-CT/TW gắn với trách nhiệm nêu gương.',
+          hanche: 'Khối lượng công việc chuyên môn và hồ sơ tác nghiệp cuối kỳ nhiều nên đôi lúc việc trao đổi thảo luận chuyên sâu trong sinh hoạt chuyên đề còn hạn chế về thời gian.',
+          phuonghuong: '1. Chính trị, tư tưởng: Tiếp tục giáo dục chính trị tư tưởng, nắm bắt kịp thời diễn biến tư tưởng và tuyên truyền các nghị quyết, chỉ thị mới của Đảng ủy cấp trên.\n2. Nhiệm vụ chuyên môn: Tập trung bứt phá các chỉ tiêu KPI trọng tâm tháng tới, nâng cao chất lượng phục vụ khách hàng và kiểm soát tuyệt đối an toàn hoạt động.\n3. Xây dựng Đảng: Duy trì tốt sinh hoạt chi bộ, tăng cường tự kiểm tra giám sát việc thực hiện nhiệm vụ phân công cho từng đảng viên.'
+        },
+        bc: {
+          cttt: 'Đã phổ biến, quán triệt đầy đủ các nghị quyết, chỉ thị, kết luận mới của Trung ương và Đảng ủy VietinBank Chi nhánh Bảo Lộc đến 100% cán bộ, đảng viên; thực hiện tốt việc học tập và làm theo tư tưởng, đạo đức, phong cách Hồ Chí Minh gắn với trách nhiệm nêu gương.',
+          xddang: 'Tổ chức sinh hoạt chi bộ định kỳ đúng thời gian quy định, phát huy nguyên tắc tập trung dân chủ, tự phê bình và phê bình; phân công nhiệm vụ cụ thể cho đảng viên và thu, nộp đảng phí tháng đầy đủ, đúng hạn.',
+          chuyenmon: 'Đảng viên trong Chi bộ phát huy vai trò tiên phong, gương mẫu, hoàn thành tốt các chỉ tiêu KPI được giao về tín dụng, nguồn vốn, dịch vụ thanh toán và hỗ trợ vận hành an toàn tại VietinBank Chi nhánh Bảo Lộc.',
+          doanthe: 'Phối hợp chặt chẽ với Công đoàn cơ sở và Đoàn Thanh niên Chi nhánh Bảo Lộc tổ chức và hưởng ứng tích cực các phong trào thi đua, hoạt động an sinh xã hội và chăm lo đời sống vật chất, tinh thần cho người lao động.',
+          trongtam: '1. Tiếp tục quán triệt sâu rộng các chỉ thị, nghị quyết của Đảng và nắm bắt kịp thời tư tưởng đảng viên.\n2. Chuẩn bị chu đáo nội dung sinh hoạt chi bộ thường kỳ, chuyên đề tháng tới; đôn đốc thực hiện nhiệm vụ được phân công.\n3. Lãnh đạo hoàn thành vượt mức các chỉ tiêu kinh doanh và công tác kiểm soát rủi ro của đơn vị trong tháng tới.'
+        },
+        ktgs: {
+          checkedMembers: appData.members.slice(0, 3).map(x => x.id),
+          kiemtra: 'Thực hiện kiểm tra đảng viên chấp hành việc thực hiện nghị quyết chi bộ, nhiệm vụ được phân công, giữ gìn phẩm chất đạo đức, lối sống và quy định về trách nhiệm nêu gương, những điều đảng viên không được làm. Kết quả: Các đồng chí được kiểm tra đều thực hiện nghiêm túc, không phát hiện vi phạm. Trong quý, chi bộ không có trường hợp kiểm tra khi có dấu hiệu vi phạm hoặc giải quyết tố cáo.',
+          giamsat: 'Duy trì giám sát thường xuyên và chuyên đề đối với 100% đảng viên trong Chi bộ về chấp hành Cương lĩnh, Điều lệ Đảng, chính sách pháp luật của Nhà nước, quy chế làm việc VietinBank và thực hiện chức trách, nhiệm vụ được giao. Thực hiện tự kiểm tra thường xuyên tại các kỳ sinh hoạt chi bộ hàng tháng.',
+          danhgia: 'Ưu điểm: Công tác kiểm tra, giám sát trong quý được triển khai đúng tiến độ kế hoạch, góp phần phòng ngừa sai sót nghiệp vụ và vi phạm kỷ luật từ sớm, từ xa. Hạn chế: Việc ghi chép hồ sơ theo dõi chuyên đề đôi lúc còn ngắn gọn.',
+          phuonghuong: '1. Tiếp tục thực hiện nghiêm Quy định số 22-QĐ/TW và chương trình kiểm tra, giám sát của Chi bộ.\n2. Tập trung giám sát đảng viên trong việc thực hiện nhiệm vụ chuyên môn, an toàn tác nghiệp và cam kết tu dưỡng, rèn luyện hằng năm.\n3. Tăng cường nắm bắt tư tưởng, kịp thời nhắc nhở giữ gìn kỷ luật, kỷ cương của Đảng và văn hóa VietinBank.'
+        }
+      };
+    }
+
+    function loadPeriodicData() {
+      try {
+        const raw = localStorage.getItem('chibo2_periodic_reports');
+        if (raw) return JSON.parse(raw);
+      } catch(e) {}
+      return getDefaultPeriodicData();
+    }
+
+    function initPeriodicReportsView() {
+      const data = loadPeriodicData();
+      document.getElementById('pr-month').value = data.month || '11';
+      document.getElementById('pr-quarter').value = data.quarter || 'IV';
+      document.getElementById('pr-year').value = data.year || '2026';
+      document.getElementById('pr-date').value = data.date || '28/11/2026';
+      document.getElementById('pr-doc-num').value = data.docNum || '11';
+      document.getElementById('pr-vote-pct').value = data.votePct || '100';
+
+      document.getElementById('pr-nq-cttt').value = data.nq.cttt || '';
+      document.getElementById('pr-nq-chuyenmon').value = data.nq.chuyenmon || '';
+      document.getElementById('pr-nq-xddang').value = data.nq.xddang || '';
+      document.getElementById('pr-nq-hanche').value = data.nq.hanche || '';
+      document.getElementById('pr-nq-phuonghuong').value = data.nq.phuonghuong || '';
+
+      document.getElementById('pr-bc-cttt').value = data.bc.cttt || '';
+      document.getElementById('pr-bc-xddang').value = data.bc.xddang || '';
+      document.getElementById('pr-bc-chuyenmon').value = data.bc.chuyenmon || '';
+      document.getElementById('pr-bc-doanthe').value = data.bc.doanthe || '';
+      document.getElementById('pr-bc-trongtam').value = data.bc.trongtam || '';
+
+      document.getElementById('pr-ktgs-kiemtra').value = data.ktgs.kiemtra || '';
+      document.getElementById('pr-ktgs-giamsat').value = data.ktgs.giamsat || '';
+      document.getElementById('pr-ktgs-danhgia').value = data.ktgs.danhgia || '';
+      document.getElementById('pr-ktgs-phuonghuong').value = data.ktgs.phuonghuong || '';
+
+      const box = document.getElementById('pr-ktgs-members-box');
+      if (box) {
+        const checkedSet = new Set(data.ktgs.checkedMembers || []);
+        box.innerHTML = appData.members.map(m => `
+          <label class="flex items-center gap-2 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 cursor-pointer hover:bg-blue-50">
+            <input type="checkbox" value="${m.id}" class="pr-ktgs-mem-chk accent-vtb-navy" ${checkedSet.has(m.id) ? 'checked' : ''} onchange="savePeriodicData(false)">
+            <span class="font-semibold text-slate-800 truncate">${m.name}</span>
+          </label>
+        `).join('');
+      }
+    }
+
+    function savePeriodicData(showMsg = false) {
+      const checkedIds = Array.from(document.querySelectorAll('.pr-ktgs-mem-chk:checked')).map(el => parseInt(el.value));
+      const data = {
+        month: document.getElementById('pr-month').value,
+        quarter: document.getElementById('pr-quarter').value,
+        year: document.getElementById('pr-year').value.trim() || '2026',
+        date: document.getElementById('pr-date').value.trim() || '28/11/2026',
+        docNum: document.getElementById('pr-doc-num').value.trim() || '01',
+        votePct: document.getElementById('pr-vote-pct').value.trim() || '100',
+        nq: {
+          cttt: document.getElementById('pr-nq-cttt').value,
+          chuyenmon: document.getElementById('pr-nq-chuyenmon').value,
+          xddang: document.getElementById('pr-nq-xddang').value,
+          hanche: document.getElementById('pr-nq-hanche').value,
+          phuonghuong: document.getElementById('pr-nq-phuonghuong').value
+        },
+        bc: {
+          cttt: document.getElementById('pr-bc-cttt').value,
+          xddang: document.getElementById('pr-bc-xddang').value,
+          chuyenmon: document.getElementById('pr-bc-chuyenmon').value,
+          doanthe: document.getElementById('pr-bc-doanthe').value,
+          trongtam: document.getElementById('pr-bc-trongtam').value
+        },
+        ktgs: {
+          checkedMembers: checkedIds,
+          kiemtra: document.getElementById('pr-ktgs-kiemtra').value,
+          giamsat: document.getElementById('pr-ktgs-giamsat').value,
+          danhgia: document.getElementById('pr-ktgs-danhgia').value,
+          phuonghuong: document.getElementById('pr-ktgs-phuonghuong').value
+        }
+      };
+      try { localStorage.setItem('chibo2_periodic_reports', JSON.stringify(data)); } catch(e) {}
+      if (showMsg) showToast('✅ Đã lưu nội dung báo cáo & nghị quyết kỳ này!', 'success');
+      return data;
+    }
+
+    function switchPeriodicSubTab(key) {
+      ['nq', 'bc', 'ktgs'].forEach(k => {
+        const pane = document.getElementById('pr-pane-' + k);
+        const btn = document.getElementById('pr-subbtn-' + k);
+        if (pane) pane.classList.toggle('hidden', k !== key);
+        if (btn) {
+          if (k === key) {
+            btn.className = 'px-4 py-2 rounded-lg text-xs font-extrabold bg-vtb-navy text-white shadow-sm transition flex items-center gap-2';
+          } else {
+            btn.className = 'px-4 py-2 rounded-lg text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-2';
+          }
+        }
+      });
+    }
+
+    function clonePreviousPeriodicData() {
+      const mSel = document.getElementById('pr-month');
+      let nextM = parseInt(mSel.value, 10) + 1;
+      if (nextM > 12) nextM = 1;
+      mSel.value = String(nextM);
+      document.getElementById('pr-doc-num').value = String(nextM).padStart(2, '0');
+      const nextQ = ['I', 'II', 'III', 'IV'][Math.ceil(nextM / 3) - 1] || 'IV';
+      document.getElementById('pr-quarter').value = nextQ;
+      savePeriodicData(false);
+      showToast(`Đã nhân bản nội dung sang Tháng ${String(nextM).padStart(2, '0')} (Quý ${nextQ})! Bạn chỉ cần sửa các điểm mới phát sinh.`, 'success');
+    }
+
+    function resetPeriodicToOfficialTemplate() {
+      if (!confirm('Nạp lại toàn bộ khung chuẩn chính thống (HD 12-HD/BTCTW, QĐ 22-QĐ/TW)? Nội dung đang sửa sẽ được thay bằng khung mẫu chuẩn.')) return;
+      localStorage.removeItem('chibo2_periodic_reports');
+      initPeriodicReportsView();
+      showToast('Đã nạp lại khung chuẩn chính thống của Đảng!', 'success');
+    }
+
+    function exportPeriodicDoc(kind) {
+      const data = savePeriodicData(false);
+      const { dd, mm, yyyy } = parseMeetingDateParts(data.date);
+      const monthPad = String(data.month).padStart(2, '0');
+      const nextM = (parseInt(data.month, 10) % 12) + 1;
+      const nextMPad = String(nextM).padStart(2, '0');
+      const totalMem = appData.members.length;
+      const officialCount = appData.members.filter(m => m.status === 'Chính thức').length;
+      const probCount = totalMem - officialCount;
+      const presentCount = appData.members.filter(m => m.present !== false).length;
+      const absentCount = totalMem - presentCount;
+      const hostName = appData.meeting.host_name || 'Nguyễn Thi Thao';
+      const secName = appData.meeting.secretary_name || 'Ngô Thị Kim Ngân';
+
+      const headerHtml = (docNumText) => `
+        <table style="width:100%; border-collapse:collapse; margin-bottom:10px;">
+          <tr>
+            <td style="width:46%; text-align:center; vertical-align:top; font-size:12pt;">
+              <div>ĐẢNG BỘ NHCT VIỆT NAM</div>
+              <div>ĐẢNG BỘ CN BẢO LỘC</div>
+              <div style="font-weight:bold;">CHI BỘ 2</div>
+              <div style="width:70px; border-bottom:1px solid #000; margin:3px auto;"></div>
+              ${docNumText ? `<div style="font-size:12pt; margin-top:4px;">${docNumText}</div>` : ''}
+            </td>
+            <td style="width:54%; text-align:center; vertical-align:top; font-size:12pt;">
+              <div style="font-weight:bold;">ĐẢNG CỘNG SẢN VIỆT NAM</div>
+              <div style="width:140px; border-bottom:1px solid #000; margin:3px auto;"></div>
+              <div style="font-style:italic; font-size:13pt; margin-top:6px;">Bảo Lộc, ngày ${dd} tháng ${mm} năm ${yyyy}</div>
+            </td>
+          </tr>
+        </table>
+      `;
+
+      if (kind === 'nq') {
+        const html = `
+          <div style="font-family:'Times New Roman', serif; font-size:13pt; color:#000; line-height:1.35;">
+            ${headerHtml(`Số: ${String(data.docNum).padStart(2, '0')}-NQ/CB2`)}
+            <div style="text-align:center; margin:14px 0;">
+              <div style="font-size:14pt; font-weight:bold;">NGHỊ QUYẾT</div>
+              <div style="font-size:13pt; font-weight:bold; margin-top:2px;">Về nhiệm vụ sinh hoạt Chi bộ 2 tháng ${monthPad} năm ${data.year}</div>
+              <div style="width:160px; border-bottom:1px solid #000; margin:6px auto 0 auto;"></div>
+            </div>
+            <p style="text-indent:1.27cm; text-align:justify;">Hôm nay, ngày ${dd} tháng ${mm} năm ${yyyy}, Chi bộ 2 thuộc Đảng bộ VietinBank Chi nhánh Bảo Lộc tổ chức họp sinh hoạt định kỳ tháng ${monthPad} năm ${data.year}.</p>
+            <p style="margin-left:1.27cm;">- Tổng số đảng viên của chi bộ: ${totalMem} đồng chí (Chính thức: ${officialCount}; Dự bị: ${probCount}). Có mặt: ${presentCount} đồng chí; Vắng mặt: ${absentCount} đồng chí.</p>
+            <p style="margin-left:1.27cm;">- Chủ trì cuộc họp: Đồng chí ${hostName} - Bí thư Chi bộ.</p>
+            <p style="margin-left:1.27cm;">- Thư ký cuộc họp: Đồng chí ${secName} - Phó Bí thư Chi bộ.</p>
+            <p style="text-indent:1.27cm; text-align:justify;">Sau khi nghe báo cáo kết quả công tác tháng trước, phương hướng nhiệm vụ tháng tới và các ý kiến thảo luận của đảng viên trong chi bộ, Chi bộ thống nhất quyết nghị:</p>
+            <div style="font-weight:bold; margin-top:8px;">I. ĐÁNH GIÁ KẾT QUẢ CÔNG TÁC THÁNG ${monthPad} NĂM ${data.year}</div>
+            <p style="text-align:justify;"><strong>1. Về công tác chính trị, tư tưởng:</strong> ${data.nq.cttt}</p>
+            <p style="text-align:justify;"><strong>2. Về thực hiện nhiệm vụ chính trị, chuyên môn:</strong> ${data.nq.chuyenmon}</p>
+            <p style="text-align:justify;"><strong>3. Về công tác xây dựng Đảng và hệ thống chính trị:</strong> ${data.nq.xddang}</p>
+            <p style="text-align:justify;"><strong>4. Những hạn chế, khuyết điểm chính và nguyên nhân:</strong> ${data.nq.hanche}</p>
+            <div style="font-weight:bold; margin-top:8px;">II. PHƯƠNG HƯỚNG, NHIỆM VỤ TRỌNG TÂM THÁNG ${nextMPad}</div>
+            <p style="text-align:justify; white-space:pre-wrap;">${data.nq.phuonghuong}</p>
+            <div style="font-weight:bold; margin-top:8px;">III. TỔ CHỨC THỰC HIỆN</div>
+            <p style="text-align:justify;">1. Giao cho Chi ủy (Bí thư, Phó Bí thư) cụ thể hóa Nghị quyết này thành chương trình công tác để chỉ đạo đảng viên triển khai thực hiện hiệu quả.</p>
+            <p style="text-align:justify;">2. Toàn thể đảng viên trong Chi bộ 2 có trách nhiệm quán triệt, thực hiện nghiêm túc Nghị quyết này.</p>
+            <p style="text-align:justify;">3. Nghị quyết này đã được Chi bộ 2 thảo luận, biểu quyết thông qua ngày ${dd} tháng ${mm} năm ${yyyy} với tỷ lệ biểu quyết tán thành đạt <strong>${data.votePct}%</strong> trên tổng số đảng viên chính thức dự họp.</p>
+            <table style="width:100%; margin-top:16px; page-break-inside:avoid;">
+              <tr>
+                <td style="width:50%; text-align:center; vertical-align:top;">
+                  <div style="font-weight:bold;">T/M THƯ KÝ CUỘC HỌP</div>
+                  <div style="font-style:italic; font-size:11pt;">(Ký, ghi rõ họ tên)</div>
+                  <div style="height:100px;"></div>
+                  <div style="font-weight:bold; text-transform:uppercase;">${secName}</div>
+                </td>
+                <td style="width:50%; text-align:center; vertical-align:top;">
+                  <div style="font-weight:bold;">T/M CHI ỦY (CHI BỘ 2)</div>
+                  <div style="font-weight:bold;">BÍ THƯ</div>
+                  <div style="font-style:italic; font-size:11pt;">(Ký, ghi rõ họ tên và đóng dấu)</div>
+                  <div style="height:100px;"></div>
+                  <div style="font-weight:bold; text-transform:uppercase;">${hostName}</div>
+                </td>
+              </tr>
+            </table>
+          </div>
+        `;
+        downloadHtmlAsWord(html, `Nghi_Quyet_Chi_Bo_2_Thang_${monthPad}_${data.year}.doc`);
+        showToast('Đã xuất Nghị quyết Chi bộ hàng tháng!', 'success');
+      } else if (kind === 'bc') {
+        const html = `
+          <div style="font-family:'Times New Roman', serif; font-size:13pt; color:#000; line-height:1.35;">
+            ${headerHtml(`Số: ${String(data.docNum).padStart(2, '0')}-BC/CB2`)}
+            <div style="text-align:center; margin:14px 0;">
+              <div style="font-size:14pt; font-weight:bold;">BÁO CÁO</div>
+              <div style="font-size:13pt; font-weight:bold; margin-top:2px;">Kết quả thực hiện công tác tháng ${monthPad} năm ${data.year} và chương trình công tác tháng ${nextMPad}</div>
+              <div style="width:160px; border-bottom:1px solid #000; margin:6px auto 0 auto;"></div>
+            </div>
+            <div style="font-weight:bold; margin-top:8px;">I. TỔNG QUAN TÌNH HÌNH CHUNG</div>
+            <p style="text-indent:1.27cm; text-align:justify;">Tổng số đảng viên của Chi bộ 2: ${totalMem} đồng chí (Chính thức: ${officialCount}; Dự bị: ${probCount}). Tình hình tham gia sinh hoạt định kỳ: ${presentCount}/${totalMem} đồng chí có mặt. Tư tưởng đảng viên ổn định, chấp hành nghiêm Cương lĩnh, Điều lệ Đảng, nghị quyết của cấp ủy cấp trên và nội quy, quy chế VietinBank.</p>
+            <div style="font-weight:bold; margin-top:8px;">II. KẾT QUẢ THỰC HIỆN CÔNG TÁC THÁNG ${monthPad} NĂM ${data.year}</div>
+            <p style="text-align:justify;"><strong>1. Công tác lãnh đạo chính trị, tư tưởng:</strong> ${data.bc.cttt}</p>
+            <p style="text-align:justify;"><strong>2. Công tác xây dựng tổ chức đảng và công tác cán bộ:</strong> ${data.bc.xddang}</p>
+            <p style="text-align:justify;"><strong>3. Lãnh đạo thực hiện nhiệm vụ chính trị, chuyên môn:</strong> ${data.bc.chuyenmon}</p>
+            <p style="text-align:justify;"><strong>4. Công tác lãnh đạo các tổ chức chính trị - xã hội:</strong> ${data.bc.doanthe}</p>
+            <div style="font-weight:bold; margin-top:8px;">III. TRỌNG TÂM CÔNG TÁC THÁNG ${nextMPad}</div>
+            <p style="text-align:justify; white-space:pre-wrap;">${data.bc.trongtam}</p>
+            <table style="width:100%; margin-top:16px; page-break-inside:avoid;">
+              <tr>
+                <td style="width:45%; vertical-align:top;">
+                  <div style="font-size:12pt; font-weight:bold; font-style:italic;">Nơi nhận:</div>
+                  <div style="font-size:11pt;">- Đảng ủy VietinBank CN Bảo Lộc (để b/c);</div>
+                  <div style="font-size:11pt;">- Các đồng chí đảng viên Chi bộ 2;</div>
+                  <div style="font-size:11pt;">- Lưu hồ sơ Chi bộ 2.</div>
+                </td>
+                <td style="width:55%; text-align:center; vertical-align:top;">
+                  <div style="font-weight:bold;">TM. CHI ỦY CHI BỘ 2</div>
+                  <div style="font-weight:bold;">BÍ THƯ</div>
+                  <div style="font-style:italic; font-size:11pt;">(Ký, ghi rõ họ tên và đóng dấu)</div>
+                  <div style="height:100px;"></div>
+                  <div style="font-weight:bold; text-transform:uppercase;">${hostName}</div>
+                </td>
+              </tr>
+            </table>
+          </div>
+        `;
+        downloadHtmlAsWord(html, `Bao_Cao_Hoat_Dong_Chi_Bo_2_Thang_${monthPad}_${data.year}.doc`);
+        showToast('Đã xuất Báo cáo công tác Chi bộ hàng tháng!', 'success');
+      } else {
+        const checkedIds = data.ktgs.checkedMembers || [];
+        const checkedNames = appData.members.filter(m => checkedIds.includes(m.id)).map(m => m.name);
+        const checkedText = checkedNames.length > 0 ? `${checkedNames.length} đồng chí (${checkedNames.join(', ')})` : `${totalMem} đồng chí trong Chi bộ`;
+        const html = `
+          <div style="font-family:'Times New Roman', serif; font-size:13pt; color:#000; line-height:1.35;">
+            ${headerHtml(`Số: ${String(data.docNum).padStart(2, '0')}-BC/KTGS-CB2`)}
+            <div style="text-align:center; margin:14px 0;">
+              <div style="font-size:14pt; font-weight:bold;">BÁO CÁO</div>
+              <div style="font-size:13pt; font-weight:bold; margin-top:2px;">Kết quả thực hiện công tác kiểm tra, giám sát Quý ${data.quarter} năm ${data.year}</div>
+              <div style="width:160px; border-bottom:1px solid #000; margin:6px auto 0 auto;"></div>
+            </div>
+            <p style="text-align:center;"><strong>Kính gửi:</strong> Đảng ủy & Ủy ban Kiểm tra Đảng ủy VietinBank Chi nhánh Bảo Lộc</p>
+            <p style="text-indent:1.27cm; text-align:justify;">Thực hiện Chương trình công tác kiểm tra, giám sát năm ${data.year} và nhiệm vụ kiểm tra, giám sát theo Điều 7 Quy định số 22-QĐ/TW của Ban Chấp hành Trung ương, Chi bộ 2 báo cáo kết quả công tác kiểm tra, giám sát Quý ${data.quarter} năm ${data.year} như sau:</p>
+            <div style="font-weight:bold; margin-top:8px;">I. ĐẶC ĐIỂM TÌNH HÌNH</div>
+            <p style="text-align:justify;">1. Tổng số đảng viên trong Chi bộ 2: ${totalMem} đồng chí (Chính thức: ${officialCount}; Dự bị: ${probCount}).</p>
+            <p style="text-align:justify;">2. Thuận lợi và khó khăn: Chi bộ luôn nhận được sự chỉ đạo trực tiếp của Đảng ủy và UBKT Đảng ủy Chi nhánh Bảo Lộc; nội bộ đoàn kết, thống nhất hoàn thành tốt nhiệm vụ chính trị và kinh doanh.</p>
+            <div style="font-weight:bold; margin-top:8px;">II. KẾT QUẢ THỰC HIỆN CÔNG TÁC KIỂM TRA, GIÁM SÁT TRONG QUÝ ${data.quarter}</div>
+            <p style="text-align:justify;"><strong>1. Công tác kiểm tra:</strong> Đối tượng được kiểm tra chấp hành trong quý gồm ${checkedText}. ${data.ktgs.kiemtra}</p>
+            <p style="text-align:justify;"><strong>2. Công tác giám sát (thường xuyên và chuyên đề):</strong> ${data.ktgs.giamsat}</p>
+            <div style="font-weight:bold; margin-top:8px;">III. ĐÁNH GIÁ CHUNG</div>
+            <p style="text-align:justify;">${data.ktgs.danhgia}</p>
+            <div style="font-weight:bold; margin-top:8px;">IV. PHƯƠNG HƯỚNG, NHIỆM VỤ TRỌNG TÂM QUÝ TỚI</div>
+            <p style="text-align:justify; white-space:pre-wrap;">${data.ktgs.phuonghuong}</p>
+            <p style="text-indent:1.27cm; text-align:justify;">Trên đây là Báo cáo kết quả công tác kiểm tra, giám sát Quý ${data.quarter} năm ${data.year} của Chi bộ 2, kính báo cáo Đảng ủy và UBKT Đảng ủy xem xét, chỉ đạo./.</p>
+            <table style="width:100%; margin-top:16px; page-break-inside:avoid;">
+              <tr>
+                <td style="width:45%; vertical-align:top;">
+                  <div style="font-size:12pt; font-weight:bold; font-style:italic;">Nơi nhận:</div>
+                  <div style="font-size:11pt;">- Đảng ủy, UBKT Đảng ủy CN Bảo Lộc (để b/c);</div>
+                  <div style="font-size:11pt;">- Lưu hồ sơ kiểm tra, giám sát Chi bộ 2.</div>
+                </td>
+                <td style="width:55%; text-align:center; vertical-align:top;">
+                  <div style="font-weight:bold;">T/M CHI BỘ 2</div>
+                  <div style="font-weight:bold;">BÍ THƯ</div>
+                  <div style="font-style:italic; font-size:11pt;">(Ký, ghi rõ họ tên và đóng dấu)</div>
+                  <div style="height:100px;"></div>
+                  <div style="font-weight:bold; text-transform:uppercase;">${hostName}</div>
+                </td>
+              </tr>
+            </table>
+          </div>
+        `;
+        downloadHtmlAsWord(html, `Bao_Cao_Kiem_Tra_Giam_Sat_Chi_Bo_2_Quy_${data.quarter}_${data.year}.doc`);
+        showToast('Đã xuất Báo cáo kiểm tra, giám sát hàng quý!', 'success');
+      }
     }
 
   </script>
