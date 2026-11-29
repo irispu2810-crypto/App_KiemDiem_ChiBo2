@@ -9,9 +9,11 @@ Tích hợp:
 """
 
 import os
+import re
 import sys
 import json
 import socket
+import unicodedata
 import webbrowser
 from http.server import HTTPServer, SimpleHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
@@ -22,6 +24,15 @@ from xuat_phieu_bau_word import create_ballot_docx
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_FILE = os.path.join(BASE_DIR, 'app_data.json')
 PORT = 8080
+
+def to_username_slug(name):
+    if not name:
+        return ''
+    s = unicodedata.normalize('NFD', str(name))
+    s = ''.join(ch for ch in s if unicodedata.category(ch) != 'Mn')
+    s = s.replace('đ', 'd').replace('Đ', 'd').lower()
+    return re.sub(r'[^a-z0-9]', '', s)
+
 
 def get_lan_ip():
     try:
@@ -280,14 +291,22 @@ class AppRequestHandler(SimpleHTTPRequestHandler):
         elif parsed.path == '/api/login':
             try:
                 payload = json.loads(body.decode('utf-8'))
-                username = str(payload.get('username', '')).lower().strip()
+                raw_username = str(payload.get('username', '')).strip()
+                username = to_username_slug(raw_username) or raw_username.lower()
                 password = str(payload.get('password', '')).strip()
 
                 with open(DATA_FILE, 'r', encoding='utf-8') as f:
                     db = json.load(f)
 
                 members = db.get('members', [])
-                member = next((m for m in members if m.get('username') == username), None)
+                member = next(
+                    (
+                        m for m in members
+                        if (m.get('username') and to_username_slug(m.get('username')) == username)
+                        or to_username_slug(m.get('name', '')) == username
+                    ),
+                    None
+                )
                 if not member:
                     self.send_response(401)
                     self.send_header('Content-Type', 'application/json; charset=utf-8')
