@@ -316,12 +316,12 @@ class AppRequestHandler(SimpleHTTPRequestHandler):
                     return
 
                 expected_pwd = str(member.get('password', '123456')).strip()
-                if password != expected_pwd and password != '123456':
+                if password != expected_pwd:
                     self.send_response(401)
                     self.send_header('Content-Type', 'application/json; charset=utf-8')
                     self.send_header('Access-Control-Allow-Origin', '*')
                     self.end_headers()
-                    self.wfile.write(json.dumps({'status': 'error', 'message': 'Mật khẩu không chính xác. Mật khẩu khởi tạo là 123456!'}).encode('utf-8'))
+                    self.wfile.write(json.dumps({'status': 'error', 'message': 'Mật khẩu không chính xác. Vui lòng kiểm tra lại!'}).encode('utf-8'))
                     return
 
                 self.send_response(200)

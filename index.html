@@ -549,11 +549,45 @@
           </button>
         </div>
 
+        <!-- Bộ chọn Năm công tác (2026 / 2027 / 2028) -->
+        <div class="flex items-center gap-1 bg-slate-900/80 border border-amber-400/40 rounded-xl px-2 py-1.5"
+          title="Chuyển đổi sổ hồ sơ theo Năm công tác (dữ liệu từng năm được lưu độc lập)">
+          <i class="fa-solid fa-calendar-days text-amber-300 text-xs"></i>
+          <select id="working-year-select" onchange="switchWorkingYear(this.value)"
+            class="bg-transparent text-amber-200 text-xs font-black outline-none cursor-pointer">
+            <option value="2026" class="text-slate-900">Năm 2026</option>
+            <option value="2027" class="text-slate-900">Năm 2027</option>
+            <option value="2028" class="text-slate-900">Năm 2028</option>
+          </select>
+        </div>
+
+        <button onclick="toggleCloudSyncMode()" id="btn-cloud-sync-toggle"
+          class="btn-3d bg-sky-900/90 hover:bg-sky-800 text-sky-100 border border-sky-400/40 text-xs font-bold px-2.5 py-2 rounded-xl flex items-center gap-1.5 transition"
+          title="Bật/tắt đồng bộ Cloud (tắt khi họp kín để chỉ lưu cục bộ & LAN nội bộ)">
+          <i class="fa-solid fa-cloud text-xs text-sky-300"></i>
+          <span id="cloud-sync-label" class="hidden lg:inline">Cloud: Bật</span>
+        </button>
+
+        <button onclick="exportFullSystemBackup()" id="btn-backup-json"
+          class="btn-3d bg-indigo-800/90 hover:bg-indigo-700 text-indigo-100 border border-indigo-400/40 text-xs font-bold px-2.5 py-2 rounded-xl flex items-center gap-1.5 transition"
+          title="Sao lưu toàn bộ dữ liệu (kể cả Nghị quyết, Báo cáo tháng/quý, Điểm danh, Đảng phí) ra 1 file JSON">
+          <i class="fa-solid fa-download text-xs text-amber-300"></i>
+          <span class="hidden lg:inline">Sao Lưu</span>
+        </button>
+
+        <button onclick="document.getElementById('import-full-backup-input').click()" id="btn-restore-json"
+          class="btn-3d bg-slate-800/90 hover:bg-slate-700 text-emerald-200 border border-emerald-400/30 text-xs font-bold px-2.5 py-2 rounded-xl flex items-center gap-1.5 transition"
+          title="Khôi phục toàn bộ dữ liệu từ file sao lưu JSON">
+          <i class="fa-solid fa-upload text-xs text-emerald-300"></i>
+          <span class="hidden lg:inline">Khôi Phục</span>
+        </button>
+        <input type="file" id="import-full-backup-input" accept=".json" class="hidden" onchange="importFullSystemBackup(event)">
+
         <button onclick="checkForAppUpdate(true)" id="btn-check-update"
           class="btn-3d bg-slate-800/90 hover:bg-slate-700 text-blue-200 border border-blue-400/30 text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 transition"
           title="Kiểm tra phiên bản mới nhất">
           <i class="fa-solid fa-arrows-rotate text-xs text-cyan-300"></i>
-          <span class="hidden md:inline">v2026.11.25</span>
+          <span id="header-app-version" class="hidden md:inline">v2026.12.20.01</span>
         </button>
 
         <button onclick="openQRModal()"
@@ -1264,7 +1298,7 @@
               <span class="text-xs font-bold text-slate-600">Người nhận xét:</span>
               <span id="tab4-current-reviewer-badge" class="text-xs font-black text-vtb-navy flex items-center gap-1.5">
                 <i class="fa-solid fa-user-check text-emerald-600"></i>
-                <span id="current-reviewer-display">NGUYỄN THI THAO</span>
+                <span id="current-reviewer-display-badge">NGUYỄN THI THAO</span>
               </span>
             </div>
           </div>
@@ -2221,7 +2255,7 @@
                         <p class="text-[10px] text-slate-400">Mở mã QR để gửi cùng thông báo Zalo</p>
                       </div>
                     </div>
-                    <button type="button" onclick="openQrModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-2.5 py-1.5 rounded-lg shadow-sm transition cursor-pointer">
+                    <button type="button" onclick="openQRModal()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-2.5 py-1.5 rounded-lg shadow-sm transition cursor-pointer">
                       Mở Mã QR
                     </button>
                   </div>
@@ -2258,6 +2292,10 @@
             <p class="text-xs text-slate-500 mt-1">Tích hợp khung chuẩn Hướng dẫn 12-HD/BTCTW, Quy định 22-QĐ/TW và thể thức Nghị định 30/2020/NĐ-CP. Hỗ trợ kế thừa kỳ trước để chỉ sửa 20% nội dung mới.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="exportMonthlyTripleBundle()" class="px-3.5 py-2 bg-gradient-to-r from-vtb-red to-rose-700 hover:from-red-700 hover:to-rose-800 text-white rounded-lg text-xs font-extrabold flex items-center gap-1.5 transition shadow-md" title="1 lần nhập — Tự động tạo Tin nhắn Zalo có Emoji + Xuất Nghị quyết tháng + Xuất Báo cáo tháng">
+              <i class="fa-solid fa-bolt text-amber-300"></i>
+              <span>Xuất Bộ 3 Hồ Sơ Tháng (Zalo + NQ + BC)</span>
+            </button>
             <button type="button" onclick="clonePreviousPeriodicData()" class="px-3 py-2 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 rounded-lg text-xs font-bold flex items-center gap-1.5 transition">
               <i class="fa-solid fa-copy"></i>
               <span>Kế thừa kỳ trước</span>
@@ -2311,14 +2349,20 @@
 
         <!-- CHỌN LOẠI HỒ SƠ ĐỊNH KỲ -->
         <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
-          <button type="button" id="pr-subbtn-nq" onclick="switchPeriodicSubTab('nq')" class="px-4 py-2 rounded-lg text-xs font-extrabold bg-vtb-navy text-white shadow-sm transition flex items-center gap-2">
-            <span>📜</span> 1. Nghị Quyết Chi Bộ Hàng Tháng (HD 12-HD/BTCTW)
+          <button type="button" id="pr-subbtn-nq" onclick="switchPeriodicSubTab('nq')" class="px-3.5 py-2 rounded-lg text-xs font-extrabold bg-vtb-navy text-white shadow-sm transition flex items-center gap-1.5">
+            <span>📜</span> 1. Nghị Quyết Tháng
           </button>
-          <button type="button" id="pr-subbtn-bc" onclick="switchPeriodicSubTab('bc')" class="px-4 py-2 rounded-lg text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-2">
-            <span>📊</span> 2. Báo Cáo Hoạt Động Chi Bộ Hàng Tháng
+          <button type="button" id="pr-subbtn-bc" onclick="switchPeriodicSubTab('bc')" class="px-3.5 py-2 rounded-lg text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-1.5">
+            <span>📊</span> 2. Báo Cáo Tháng
           </button>
-          <button type="button" id="pr-subbtn-ktgs" onclick="switchPeriodicSubTab('ktgs')" class="px-4 py-2 rounded-lg text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-2">
-            <span>🔍</span> 3. Báo Cáo Kiểm Tra, Giám Sát Hàng Quý (QĐ 22-QĐ/TW)
+          <button type="button" id="pr-subbtn-ktgs" onclick="switchPeriodicSubTab('ktgs')" class="px-3.5 py-2 rounded-lg text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-1.5">
+            <span>🔍</span> 3. Giám Sát Quý
+          </button>
+          <button type="button" id="pr-subbtn-attendance" onclick="switchPeriodicSubTab('attendance')" class="px-3.5 py-2 rounded-lg text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-1.5">
+            <span>✅</span> 4. Điểm Danh & Đảng Phí (12 Tháng)
+          </button>
+          <button type="button" id="pr-subbtn-timeline" onclick="switchPeriodicSubTab('timeline')" class="px-3.5 py-2 rounded-lg text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-1.5">
+            <span>📅</span> 5. Lịch Nhắc Việc & Kho Lưu Trữ Năm
           </button>
         </div>
 
@@ -2415,6 +2459,58 @@
               <i class="fa-solid fa-file-word"></i>
               <span>Xuất Word Báo Cáo Giám Sát Quý Chuẩn NĐ 30 (.doc)</span>
             </button>
+          </div>
+        </div>
+
+        <!-- KHỐI 4: SỔ ĐIỂM DANH SINH HOẠT & ĐẢNG PHÍ 12 THÁNG -->
+        <div id="pr-pane-attendance" class="hidden space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-emerald-50/70 border border-emerald-200 rounded-xl p-3.5 text-xs">
+            <div>
+              <div class="font-extrabold text-emerald-900">Sổ Điểm Danh Sinh Hoạt & Thu Nộp Đảng Phí 12 Tháng</div>
+              <div class="text-slate-600 mt-0.5">Bấm 1 chạm vào ô để đổi trạng thái điểm danh (<strong>✓ Có mặt</strong> / <strong>P Có phép</strong> / <strong>K Không phép</strong>) và tick <strong>💰 Đảng phí</strong>. Sĩ số tự động đổ thẳng vào Nghị quyết & Báo cáo tháng!</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button type="button" onclick="markAllAttendanceMonthCurrent()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold shadow-sm transition">
+                ✓ Đủ 100% Tháng đang chọn
+              </button>
+              <button type="button" onclick="exportAttendanceSummaryDoc()" class="px-3 py-1.5 bg-vtb-navy hover:bg-blue-900 text-white rounded-lg font-bold shadow-sm transition">
+                <i class="fa-solid fa-file-word mr-1"></i> Xuất Bảng Tổng Hợp
+              </button>
+            </div>
+          </div>
+          <div id="pr-attendance-summary-bar" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs"></div>
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-xs border-collapse">
+              <thead class="bg-vtb-navy text-white">
+                <tr>
+                  <th class="p-2 text-left sticky left-0 bg-vtb-navy z-10 min-w-[160px]">Đảng viên</th>
+                  <th class="p-2 text-center">T1</th><th class="p-2 text-center">T2</th><th class="p-2 text-center">T3</th>
+                  <th class="p-2 text-center">T4</th><th class="p-2 text-center">T5</th><th class="p-2 text-center">T6</th>
+                  <th class="p-2 text-center">T7</th><th class="p-2 text-center">T8</th><th class="p-2 text-center">T9</th>
+                  <th class="p-2 text-center">T10</th><th class="p-2 text-center">T11</th><th class="p-2 text-center">T12</th>
+                </tr>
+              </thead>
+              <tbody id="pr-attendance-matrix-body" class="divide-y divide-slate-200 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- KHỐI 5: LỊCH NHẮC VIỆC CHI BỘ & KHO LƯU TRỮ 12 THÁNG / 4 QUÝ -->
+        <div id="pr-pane-timeline" class="hidden space-y-4">
+          <div id="pr-smart-reminder-box" class="bg-amber-50 border border-amber-300 rounded-xl p-3.5 text-xs text-amber-950 flex flex-col sm:flex-row sm:items-center justify-between gap-2"></div>
+          <div>
+            <h3 class="text-xs font-extrabold text-vtb-navy uppercase mb-2 flex items-center gap-1.5">
+              <i class="fa-solid fa-calendar-check text-emerald-600"></i>
+              <span>Tiến Độ Hồ Sơ 12 Kỳ Sinh Hoạt Tháng (Bấm vào tháng để mở/soạn ngay)</span>
+            </h3>
+            <div id="pr-timeline-months-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 text-xs"></div>
+          </div>
+          <div>
+            <h3 class="text-xs font-extrabold text-vtb-navy uppercase mb-2 flex items-center gap-1.5">
+              <i class="fa-solid fa-magnifying-glass-chart text-blue-600"></i>
+              <span>Tiến Độ Báo Cáo Kiểm Tra, Giám Sát 4 Quý</span>
+            </h3>
+            <div id="pr-timeline-quarters-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs"></div>
           </div>
         </div>
 
@@ -3194,7 +3290,7 @@
     // ==========================================
     // HỆ THỐNG TỰ ĐỘNG CẬP NHẬT PHIÊN BẢN MỚI (AUTO-UPDATE)
     // ==========================================
-    const APP_VERSION = '2026.11.29.05';
+    const APP_VERSION = '2026.12.20.01';
 
     function checkForAppUpdate(manual = false) {
       if (!window.location.protocol.startsWith('http')) {
@@ -3257,6 +3353,11 @@
 
     // Khởi động ứng dụng
     document.addEventListener('DOMContentLoaded', () => {
+      const verEl = document.getElementById('header-app-version');
+      if (verEl) verEl.textContent = 'v' + APP_VERSION;
+      const yearSel = document.getElementById('working-year-select');
+      if (yearSel) yearSel.value = getWorkingYear();
+      updateCloudSyncButtonUI();
       loadStoredData();
       // Khởi tạo tên đăng nhập cho từng đảng viên nếu chưa có
       appData.members.forEach(m => {
@@ -3276,9 +3377,140 @@
       }
     });
 
+    function getWorkingYear() {
+      try {
+        return localStorage.getItem('chibo2_working_year') || '2026';
+      } catch (e) {
+        return '2026';
+      }
+    }
+
+    function getYearStorageKey(baseKey, year) {
+      const y = String(year || getWorkingYear());
+      return y === '2026' ? baseKey : `${baseKey}_${y}`;
+    }
+
+    function switchWorkingYear(newYear) {
+      const y = String(newYear || '2026');
+      // Lưu dữ liệu năm hiện tại trước khi chuyển
+      saveLocalBackup();
+      try { localStorage.setItem('chibo2_working_year', y); } catch (e) { }
+      // Nạp dữ liệu năm mới (hoặc khởi tạo khung mới cho năm mới)
+      const saved = localStorage.getItem(getYearStorageKey('vtb_chibo2_data', y));
+      if (saved) {
+        loadStoredData();
+      } else {
+        appData = {
+          meeting: {
+            title: `Hội nghị kiểm điểm, đánh giá, xếp loại chất lượng tập thể và đảng viên năm ${y}`,
+            time: `08:00, 21/11/${y}`,
+            date: `Bảo Lộc, ngày 21 tháng 11 năm ${y}`,
+            loc: 'Phòng họp Tầng 3 - Trụ sở VietinBank Chi nhánh Bảo Lộc',
+            host_name: 'NGUYỄN THI THAO',
+            secretary_name: 'NGÔ THỊ KIM NGÂN'
+          },
+          members: JSON.parse(JSON.stringify(DEFAULT_MEMBERS)),
+          assignments: {},
+          reviews: {},
+          ballots: [],
+          collective_evaluation: {
+            score: 96,
+            ranking: 'Hoàn thành xuất sắc nhiệm vụ',
+            good: `Tập thể Chi bộ 2 đoàn kết, hoàn thành xuất sắc nhiệm vụ chính trị và chỉ tiêu kinh doanh năm ${y}.`,
+            limit: 'Cần tiếp tục đổi mới nội dung sinh hoạt chuyên đề gắn với nghiệp vụ ngân hàng.',
+            sol: 'Ứng dụng công nghệ thông tin vào công tác Đảng, nâng cao chất lượng sinh hoạt chi bộ.'
+          },
+          opinions_visible: true,
+          current_user_id: appData.current_user_id || 6
+        };
+        appData.members.forEach(m => {
+          if (!m.username) m.username = toUsernameSlug(m.name);
+          if (!m.password) m.password = '123456';
+        });
+        autoAssignBalancedPeerReviews(false);
+        saveLocalBackup();
+      }
+      renderAll();
+      if (typeof initPeriodicReportsView === 'function') {
+        const py = document.getElementById('periodic-year');
+        if (py) py.value = y;
+        initPeriodicReportsView();
+      }
+      showToast(`Đã chuyển sang sổ công tác Chi bộ 2 — Năm ${y}`, 'success');
+    }
+
+    function exportFullSystemBackup() {
+      const y = getWorkingYear();
+      const payload = {
+        format: 'chibo2_full_backup_v2',
+        app_version: APP_VERSION,
+        exported_at: new Date().toISOString(),
+        working_year: y,
+        appData: appData,
+        periodic_reports: JSON.parse(localStorage.getItem(getYearStorageKey('chibo2_periodic_reports', y)) || '{}'),
+        attendance_dues: JSON.parse(localStorage.getItem(getYearStorageKey('chibo2_attendance_dues', y)) || '{}'),
+        notify_presets: JSON.parse(localStorage.getItem('chibo2_notify_saved_presets') || '[]'),
+        notify_draft: JSON.parse(localStorage.getItem('chibo2_notify_draft') || 'null')
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const d = new Date();
+      const stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+      a.href = url;
+      a.download = `SaoLuu_ChiBo2_Nam${y}_${stamp}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(`Đã tải file sao lưu toàn bộ dữ liệu Năm ${y} (gồm cả Tab 8 & Tab 9)!`, 'success');
+    }
+
+    function importFullSystemBackup(event) {
+      const file = event.target && event.target.files ? event.target.files[0] : null;
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (!data || !data.appData || !Array.isArray(data.appData.members)) {
+            showToast('File sao lưu không đúng định dạng hệ thống Chi bộ 2!', 'error');
+            return;
+          }
+          const targetYear = String(data.working_year || getWorkingYear());
+          if (!confirm(`Khôi phục toàn bộ dữ liệu Chi bộ 2 cho Năm ${targetYear} từ file "${file.name}"?`)) return;
+          localStorage.setItem('chibo2_working_year', targetYear);
+          const yearSel = document.getElementById('working-year-select');
+          if (yearSel) yearSel.value = targetYear;
+          appData = data.appData;
+          localStorage.setItem(getYearStorageKey('vtb_chibo2_data', targetYear), JSON.stringify(appData));
+          if (data.periodic_reports) {
+            localStorage.setItem(getYearStorageKey('chibo2_periodic_reports', targetYear), JSON.stringify(data.periodic_reports));
+          }
+          if (data.attendance_dues) {
+            localStorage.setItem(getYearStorageKey('chibo2_attendance_dues', targetYear), JSON.stringify(data.attendance_dues));
+          }
+          if (Array.isArray(data.notify_presets)) {
+            localStorage.setItem('chibo2_notify_saved_presets', JSON.stringify(data.notify_presets));
+          }
+          if (data.notify_draft) {
+            localStorage.setItem('chibo2_notify_draft', JSON.stringify(data.notify_draft));
+          }
+          renderAll();
+          if (typeof initPeriodicReportsView === 'function') initPeriodicReportsView();
+          showToast(`Khôi phục thành công toàn bộ dữ liệu Năm ${targetYear}!`, 'success');
+        } catch (err) {
+          showToast('Lỗi đọc file JSON sao lưu: ' + err.message, 'error');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
     // Tải dữ liệu từ LocalStorage hoặc Server
     function loadStoredData() {
-      const local = localStorage.getItem('vtb_chibo2_data');
+      const local = localStorage.getItem(getYearStorageKey('vtb_chibo2_data'));
       if (local) {
         try {
           const parsed = JSON.parse(local);
@@ -3498,10 +3730,12 @@
 
     function saveLocalBackup() {
       try {
-        localStorage.setItem('vtb_chibo2_data', JSON.stringify(appData));
-        localStorage.setItem('chibo2_data_2026', JSON.stringify(appData));
+        localStorage.setItem(getYearStorageKey('vtb_chibo2_data'), JSON.stringify(appData));
+        if (getWorkingYear() === '2026') {
+          localStorage.setItem('chibo2_data_2026', JSON.stringify(appData));
+        }
         if (appData.ballots) {
-          localStorage.setItem('chi_bo_2_ballots', JSON.stringify(appData.ballots));
+          localStorage.setItem(getYearStorageKey('chi_bo_2_ballots'), JSON.stringify(appData.ballots));
         }
       } catch (e) {
         console.warn('Lỗi ghi localStorage:', e);
@@ -3599,8 +3833,8 @@
 
       if (!mem.username) mem.username = toUsernameSlug(mem.name);
       const expectedPwd = (mem.password || '123456').toString().trim();
-      if (password !== expectedPwd && password !== '123456') {
-        showLoginError('Mật khẩu không chính xác. Mật khẩu khởi tạo chung là 123456!');
+      if (password !== expectedPwd) {
+        showLoginError('Mật khẩu không chính xác. Vui lòng kiểm tra lại (mật khẩu khởi tạo mặc định là 123456)!');
         return;
       }
 
@@ -3732,6 +3966,28 @@
 
       const curRevDisp = document.getElementById('current-reviewer-display');
       if (curRevDisp) curRevDisp.textContent = `${cur.name} (${cur.role_party})`;
+      const curRevBadge = document.getElementById('current-reviewer-display-badge');
+      if (curRevBadge) curRevBadge.textContent = cur.name;
+
+      // Ẩn các Tab & công cụ điều hành nội bộ Chi ủy đối với Đảng viên thường
+      const leaderOnlyTabs = ['btn-tab-emoji-notify', 'btn-tab-periodic-reports'];
+      leaderOnlyTabs.forEach(btnId => {
+        const el = document.getElementById(btnId);
+        if (el) el.classList.toggle('hidden', !isLeader);
+      });
+      const leaderOnlyHeaderIds = ['btn-cloud-sync-toggle', 'btn-backup-json', 'btn-restore-json'];
+      leaderOnlyHeaderIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', !isLeader);
+      });
+      if (!isLeader) {
+        const activePeriodic = document.getElementById('tab-periodic-reports');
+        const activeEmoji = document.getElementById('tab-emoji-notify');
+        if ((activePeriodic && !activePeriodic.classList.contains('hidden')) ||
+            (activeEmoji && !activeEmoji.classList.contains('hidden'))) {
+          switchTab('tab-self-evaluation');
+        }
+      }
     }
 
     // Bộ chọn vai trò người dùng
@@ -3783,6 +4039,8 @@
       const cur = appData.members.find(m => m.id === appData.current_user_id) || appData.members[0];
       const revElem = document.getElementById('current-reviewer-display');
       if (revElem) revElem.textContent = `${cur.name} (${cur.role_party})`;
+      const revBadge = document.getElementById('current-reviewer-display-badge');
+      if (revBadge) revBadge.textContent = cur.name;
       const balElem = document.getElementById('ballot-current-user-name');
       if (balElem) balElem.textContent = `${cur.name} (${cur.role_party} - ${cur.status})`;
       const sel = document.getElementById('current-user-select');
@@ -8604,7 +8862,40 @@
 
     const CLOUD_SYNC_TOPIC = 'chibo2_vtb_baoloc_2026_k9m4p7';
 
+    function isCloudSyncEnabled() {
+      try {
+        const v = localStorage.getItem('chibo2_cloud_sync_enabled');
+        return v === null ? true : v === 'true';
+      } catch (e) {
+        return true;
+      }
+    }
+
+    function updateCloudSyncButtonUI() {
+      const btn = document.getElementById('btn-cloud-sync-toggle');
+      const label = document.getElementById('cloud-sync-label');
+      if (!btn || !label) return;
+      if (isCloudSyncEnabled()) {
+        btn.className = 'btn-3d bg-sky-900/90 hover:bg-sky-800 text-sky-100 border border-sky-400/40 text-xs font-bold px-2.5 py-2 rounded-xl flex items-center gap-1.5 transition';
+        label.textContent = 'Cloud: Bật';
+      } else {
+        btn.className = 'btn-3d bg-slate-800/90 hover:bg-slate-700 text-amber-200 border border-amber-400/40 text-xs font-bold px-2.5 py-2 rounded-xl flex items-center gap-1.5 transition';
+        label.textContent = 'Chỉ LAN';
+      }
+    }
+
+    function toggleCloudSyncMode() {
+      const next = !isCloudSyncEnabled();
+      try { localStorage.setItem('chibo2_cloud_sync_enabled', String(next)); } catch (e) { }
+      updateCloudSyncButtonUI();
+      showToast(
+        next ? 'Đã BẬT đồng bộ Cloud (nhận xét từ điện thoại các đồng chí).' : 'Đã TẮT đồng bộ Cloud — Chế độ họp kín chỉ lưu cục bộ & LAN nội bộ.',
+        next ? 'info' : 'warning'
+      );
+    }
+
     function pushEventToCloud(eventObj) {
+      if (!isCloudSyncEnabled()) return Promise.resolve(false);
       if (!navigator.onLine) return Promise.resolve(false);
       return fetch(`https://ntfy.sh/${CLOUD_SYNC_TOPIC}`, {
         method: 'POST',
@@ -8690,6 +8981,7 @@
     }
 
     function syncFromCloud(showNotice = false) {
+      if (!isCloudSyncEnabled()) return Promise.resolve(false);
       return fetch(`https://ntfy.sh/${CLOUD_SYNC_TOPIC}/json?poll=1&since=all`, { cache: 'no-store' })
         .then(r => {
           if (!r.ok) throw new Error('Cloud HTTP ' + r.status);
@@ -9582,18 +9874,367 @@
 
     function loadPeriodicData() {
       try {
-        const raw = localStorage.getItem('chibo2_periodic_reports');
+        const raw = localStorage.getItem(getYearStorageKey('chibo2_periodic_reports'));
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (!parsed.history) parsed.history = { months: {}, quarters: {} };
+          if (!parsed.history.months) parsed.history.months = {};
+          if (!parsed.history.quarters) parsed.history.quarters = {};
+          return parsed;
+        }
+      } catch(e) {}
+      const def = getDefaultPeriodicData();
+      def.year = getWorkingYear();
+      def.history = { months: {}, quarters: {} };
+      return def;
+    }
+
+    function loadAttendanceDuesData() {
+      try {
+        const raw = localStorage.getItem(getYearStorageKey('chibo2_attendance_dues'));
         if (raw) return JSON.parse(raw);
       } catch(e) {}
-      return getDefaultPeriodicData();
+      return {};
+    }
+
+    function saveAttendanceDuesData(obj) {
+      try {
+        localStorage.setItem(getYearStorageKey('chibo2_attendance_dues'), JSON.stringify(obj));
+      } catch(e) {}
+    }
+
+    function getMonthAttendanceStats(monthNum) {
+      const mKey = String(parseInt(monthNum, 10) || 1);
+      const store = loadAttendanceDuesData();
+      const monthRec = store[mKey] || {};
+      let present = 0, excused = 0, unexcused = 0, duesPaid = 0;
+      const total = appData.members.length;
+      appData.members.forEach(mem => {
+        const rec = monthRec[mem.id] || { att: mem.present === false ? 'P' : 'V', dues: true };
+        if (rec.att === 'V') present++;
+        else if (rec.att === 'P') excused++;
+        else unexcused++;
+        if (rec.dues) duesPaid++;
+      });
+      return { total, present, excused, unexcused, absent: excused + unexcused, duesPaid };
+    }
+
+    function toggleMemberAttendance(memId, monthNum) {
+      const mKey = String(monthNum);
+      const store = loadAttendanceDuesData();
+      if (!store[mKey]) store[mKey] = {};
+      const cur = store[mKey][memId] || { att: 'V', dues: true };
+      cur.att = cur.att === 'V' ? 'P' : (cur.att === 'P' ? 'K' : 'V');
+      store[mKey][memId] = cur;
+      saveAttendanceDuesData(store);
+      renderAttendanceMatrix();
+    }
+
+    function toggleMemberDues(memId, monthNum) {
+      const mKey = String(monthNum);
+      const store = loadAttendanceDuesData();
+      if (!store[mKey]) store[mKey] = {};
+      const cur = store[mKey][memId] || { att: 'V', dues: true };
+      cur.dues = !cur.dues;
+      store[mKey][memId] = cur;
+      saveAttendanceDuesData(store);
+      renderAttendanceMatrix();
+    }
+
+    function markAllAttendanceMonthCurrent() {
+      const mKey = String(parseInt(document.getElementById('pr-month')?.value || '11', 10));
+      const store = loadAttendanceDuesData();
+      store[mKey] = {};
+      appData.members.forEach(mem => {
+        store[mKey][mem.id] = { att: 'V', dues: true };
+      });
+      saveAttendanceDuesData(store);
+      renderAttendanceMatrix();
+      showToast(`Đã đánh dấu 100% đảng viên Có mặt & Đóng Đảng phí Tháng ${mKey.padStart(2, '0')}!`, 'success');
+    }
+
+    function renderAttendanceMatrix() {
+      const tbody = document.getElementById('pr-attendance-matrix-body');
+      const sumBar = document.getElementById('pr-attendance-summary-bar');
+      if (!tbody) return;
+      const store = loadAttendanceDuesData();
+      const curM = parseInt(document.getElementById('pr-month')?.value || '11', 10);
+      const stats = getMonthAttendanceStats(curM);
+
+      if (sumBar) {
+        sumBar.innerHTML = `
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-center">
+            <div class="text-[11px] text-slate-500 font-bold">Có mặt Tháng ${String(curM).padStart(2, '0')}</div>
+            <div class="text-lg font-black text-emerald-700">${stats.present}/${stats.total}</div>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 text-center">
+            <div class="text-[11px] text-slate-500 font-bold">Vắng có phép (P)</div>
+            <div class="text-lg font-black text-amber-700">${stats.excused}</div>
+          </div>
+          <div class="bg-rose-50 border border-rose-200 rounded-xl p-2.5 text-center">
+            <div class="text-[11px] text-slate-500 font-bold">Vắng không phép (K)</div>
+            <div class="text-lg font-black text-rose-700">${stats.unexcused}</div>
+          </div>
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-2.5 text-center">
+            <div class="text-[11px] text-slate-500 font-bold">Đã nộp Đảng phí T${String(curM).padStart(2, '0')}</div>
+            <div class="text-lg font-black text-vtb-navy">${stats.duesPaid}/${stats.total}</div>
+          </div>
+        `;
+      }
+
+      tbody.innerHTML = appData.members.map(mem => {
+        const cells = Array.from({ length: 12 }, (_, idx) => {
+          const m = idx + 1;
+          const rec = (store[String(m)] && store[String(m)][mem.id]) ? store[String(m)][mem.id] : { att: 'V', dues: true };
+          const attCls = rec.att === 'V'
+            ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+            : (rec.att === 'P' ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-rose-100 text-rose-800 border-rose-300');
+          const attTxt = rec.att === 'V' ? '✓' : rec.att;
+          const hl = m === curM ? 'bg-blue-50/70' : '';
+          return `
+            <td class="p-1.5 text-center border-l border-slate-100 ${hl}">
+              <div class="flex flex-col items-center gap-1">
+                <button type="button" onclick="toggleMemberAttendance(${mem.id}, ${m})" class="w-6 h-6 rounded-md border text-[11px] font-black ${attCls} hover:opacity-80 transition" title="Bấm để đổi: Có mặt (✓) / Có phép (P) / Không phép (K)">${attTxt}</button>
+                <button type="button" onclick="toggleMemberDues(${mem.id}, ${m})" class="text-[10px] px-1 rounded ${rec.dues ? 'bg-blue-100 text-vtb-navy font-bold' : 'bg-slate-100 text-slate-400'}" title="Bấm để bật/tắt trạng thái đóng Đảng phí">${rec.dues ? '💰' : '—'}</button>
+              </div>
+            </td>
+          `;
+        }).join('');
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="p-2 font-bold text-slate-800 sticky left-0 bg-white border-r border-slate-200 whitespace-nowrap">${mem.name}</td>
+            ${cells}
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function exportAttendanceSummaryDoc() {
+      const y = document.getElementById('pr-year')?.value || getWorkingYear();
+      const store = loadAttendanceDuesData();
+      const rows = appData.members.map((mem, idx) => {
+        let presentTotal = 0, duesTotal = 0;
+        const mCells = Array.from({ length: 12 }, (_, i) => {
+          const m = i + 1;
+          const rec = (store[String(m)] && store[String(m)][mem.id]) ? store[String(m)][mem.id] : { att: 'V', dues: true };
+          if (rec.att === 'V') presentTotal++;
+          if (rec.dues) duesTotal++;
+          return `<td style="border:1px solid #000; text-align:center; padding:3px; font-size:10pt;">${rec.att === 'V' ? 'X' : rec.att}${rec.dues ? '/ĐP' : ''}</td>`;
+        }).join('');
+        return `
+          <tr>
+            <td style="border:1px solid #000; text-align:center; padding:3px;">${idx + 1}</td>
+            <td style="border:1px solid #000; padding:3px; font-weight:bold;">${mem.name}</td>
+            ${mCells}
+            <td style="border:1px solid #000; text-align:center; padding:3px; font-weight:bold;">${presentTotal}/12</td>
+            <td style="border:1px solid #000; text-align:center; padding:3px;">${duesTotal}/12</td>
+          </tr>
+        `;
+      }).join('');
+      const html = `
+        <div style="font-family:'Times New Roman', serif; font-size:12pt; color:#000;">
+          <div style="text-align:center; font-weight:bold; font-size:14pt; margin-bottom:6px;">BẢNG THEO DÕI ĐIỂM DANH SINH HOẠT & ĐẢNG PHÍ NĂM ${y}</div>
+          <div style="text-align:center; font-style:italic; margin-bottom:10px;">Chi bộ 2 — Đảng bộ VietinBank Chi nhánh Bảo Lộc (Ghi chú: X = Có mặt, P = Vắng có phép, K = Không phép, ĐP = Đã đóng Đảng phí)</div>
+          <table style="width:100%; border-collapse:collapse;">
+            <thead>
+              <tr style="background:#eef2f7; font-weight:bold;">
+                <th style="border:1px solid #000; padding:4px;">STT</th>
+                <th style="border:1px solid #000; padding:4px;">Họ và tên Đảng viên</th>
+                ${Array.from({ length: 12 }, (_, i) => `<th style="border:1px solid #000; padding:3px;">T${i + 1}</th>`).join('')}
+                <th style="border:1px solid #000; padding:4px;">Dự họp</th>
+                <th style="border:1px solid #000; padding:4px;">Đảng phí</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+      downloadHtmlAsWord(html, `So_Diem_Danh_Dang_Phi_ChiBo2_Nam_${y}.doc`);
+      showToast(`Đã xuất Bảng tổng hợp Điểm danh & Đảng phí Năm ${y}!`, 'success');
+    }
+
+    function renderPeriodicTimeline() {
+      const mGrid = document.getElementById('pr-timeline-months-grid');
+      const qGrid = document.getElementById('pr-timeline-quarters-grid');
+      const remBox = document.getElementById('pr-smart-reminder-box');
+      if (!mGrid || !qGrid) return;
+
+      const data = loadPeriodicData();
+      const y = document.getElementById('pr-year')?.value || getWorkingYear();
+      const now = new Date();
+      const curDay = now.getDate();
+      const curMonth = now.getMonth() + 1;
+
+      if (remBox) {
+        let msg = `📌 <strong>Nhắc việc Chi bộ 2 (Năm ${y}):</strong> `;
+        if (curDay <= 5) {
+          msg += `Đầu tháng ${String(curMonth).padStart(2, '0')} — cần tổ chức sinh hoạt Chi bộ định kỳ, điểm danh Đảng phí và ban hành Nghị quyết tháng ${String(curMonth).padStart(2, '0')}.`;
+        } else if ([3, 6, 9, 12].includes(curMonth)) {
+          const qR = ['I', 'II', 'III', 'IV'][Math.ceil(curMonth / 3) - 1];
+          msg += `Cuối Quý ${qR} — nhớ hoàn thiện Báo cáo Kiểm tra, Giám sát Quý ${qR} (QĐ 22-QĐ/TW) và nộp Đảng ủy Chi nhánh.`;
+        } else {
+          msg += `Duy trì theo dõi tiến độ thực hiện Nghị quyết tháng ${String(curMonth).padStart(2, '0')} và chuẩn bị nội dung sinh hoạt tháng tới.`;
+        }
+        remBox.innerHTML = `
+          <div>${msg}</div>
+          <span class="px-2.5 py-1 rounded-full bg-amber-200 text-amber-950 font-extrabold whitespace-nowrap">Năm công tác ${y}</span>
+        `;
+      }
+
+      const statusBadge = (st) => {
+        if (st === 'done') return '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold text-[10px]">✓ Đã ban hành</span>';
+        if (st === 'draft') return '<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-[10px]">✎ Đang soạn</span>';
+        return '<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 font-bold text-[10px]">○ Chưa làm</span>';
+      };
+
+      mGrid.innerHTML = Array.from({ length: 12 }, (_, idx) => {
+        const m = String(idx + 1);
+        const rec = (data.history && data.history.months && data.history.months[m]) || null;
+        const st = rec ? (rec.status || 'draft') : 'none';
+        const stats = getMonthAttendanceStats(idx + 1);
+        return `
+          <div class="border rounded-xl p-2.5 bg-white hover:border-vtb-navy transition flex flex-col justify-between gap-2 ${String(data.month) === m ? 'ring-2 ring-vtb-navy/40 border-vtb-navy' : 'border-slate-200'}">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-vtb-navy">Tháng ${m.padStart(2, '0')}</span>
+              ${statusBadge(st)}
+            </div>
+            <div class="text-[11px] text-slate-500">Có mặt: <strong>${stats.present}/${stats.total}</strong> • ĐP: <strong>${stats.duesPaid}/${stats.total}</strong></div>
+            <div class="flex items-center gap-1 pt-1">
+              <button type="button" onclick="openPeriodicMonthFromHistory(${idx + 1})" class="flex-1 text-[11px] font-bold bg-blue-50 hover:bg-blue-100 text-vtb-navy py-1 rounded-lg transition">Mở kỳ</button>
+              <button type="button" onclick="cyclePeriodicHistoryStatus('months', '${m}')" class="text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-1 rounded-lg transition" title="Đổi trạng thái">↻</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      qGrid.innerHTML = ['I', 'II', 'III', 'IV'].map(q => {
+        const rec = (data.history && data.history.quarters && data.history.quarters[q]) || null;
+        const st = rec ? (rec.status || 'draft') : 'none';
+        return `
+          <div class="border rounded-xl p-3 bg-white hover:border-emerald-600 transition flex flex-col justify-between gap-2 ${data.quarter === q ? 'ring-2 ring-emerald-500/40 border-emerald-600' : 'border-slate-200'}">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-emerald-800">Quý ${q} / ${y}</span>
+              ${statusBadge(st)}
+            </div>
+            <div class="text-[11px] text-slate-500">${rec && rec.updated_at ? 'Cập nhật: ' + rec.updated_at.slice(0, 10) : 'Báo cáo KTGS theo QĐ 22-QĐ/TW'}</div>
+            <div class="flex items-center gap-1 pt-1">
+              <button type="button" onclick="openPeriodicQuarterFromHistory('${q}')" class="flex-1 text-[11px] font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 py-1 rounded-lg transition">Mở Quý ${q}</button>
+              <button type="button" onclick="cyclePeriodicHistoryStatus('quarters', '${q}')" class="text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-1 rounded-lg transition" title="Đổi trạng thái">↻</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openPeriodicMonthFromHistory(mNum) {
+      const mStr = String(mNum);
+      const data = loadPeriodicData();
+      document.getElementById('pr-month').value = mStr;
+      document.getElementById('pr-doc-num').value = mStr.padStart(2, '0');
+      document.getElementById('pr-quarter').value = ['I', 'II', 'III', 'IV'][Math.ceil(mNum / 3) - 1] || 'IV';
+      const savedSnap = data.history && data.history.months && data.history.months[mStr];
+      if (savedSnap && savedSnap.nq) {
+        document.getElementById('pr-nq-cttt').value = savedSnap.nq.cttt || '';
+        document.getElementById('pr-nq-chuyenmon').value = savedSnap.nq.chuyenmon || '';
+        document.getElementById('pr-nq-xddang').value = savedSnap.nq.xddang || '';
+        document.getElementById('pr-nq-hanche').value = savedSnap.nq.hanche || '';
+        document.getElementById('pr-nq-phuonghuong').value = savedSnap.nq.phuonghuong || '';
+      }
+      if (savedSnap && savedSnap.bc) {
+        document.getElementById('pr-bc-cttt').value = savedSnap.bc.cttt || '';
+        document.getElementById('pr-bc-xddang').value = savedSnap.bc.xddang || '';
+        document.getElementById('pr-bc-chuyenmon').value = savedSnap.bc.chuyenmon || '';
+        document.getElementById('pr-bc-doanthe').value = savedSnap.bc.doanthe || '';
+        document.getElementById('pr-bc-trongtam').value = savedSnap.bc.trongtam || '';
+      }
+      savePeriodicData(false);
+      switchPeriodicSubTab('nq');
+      showToast(`Đã mở hồ sơ Tháng ${mStr.padStart(2, '0')}!`, 'info');
+    }
+
+    function openPeriodicQuarterFromHistory(qRoman) {
+      const data = loadPeriodicData();
+      document.getElementById('pr-quarter').value = qRoman;
+      const savedSnap = data.history && data.history.quarters && data.history.quarters[qRoman];
+      if (savedSnap && savedSnap.ktgs) {
+        document.getElementById('pr-ktgs-kiemtra').value = savedSnap.ktgs.kiemtra || '';
+        document.getElementById('pr-ktgs-giamsat').value = savedSnap.ktgs.giamsat || '';
+        document.getElementById('pr-ktgs-danhgia').value = savedSnap.ktgs.danhgia || '';
+        document.getElementById('pr-ktgs-phuonghuong').value = savedSnap.ktgs.phuonghuong || '';
+      }
+      savePeriodicData(false);
+      switchPeriodicSubTab('ktgs');
+      showToast(`Đã mở Báo cáo Giám sát Quý ${qRoman}!`, 'info');
+    }
+
+    function cyclePeriodicHistoryStatus(bucket, key) {
+      const data = loadPeriodicData();
+      if (!data.history) data.history = { months: {}, quarters: {} };
+      if (!data.history[bucket]) data.history[bucket] = {};
+      const cur = data.history[bucket][key] || { status: 'none' };
+      cur.status = cur.status === 'none' ? 'draft' : (cur.status === 'draft' ? 'done' : 'none');
+      cur.updated_at = new Date().toISOString();
+      data.history[bucket][key] = cur;
+      try { localStorage.setItem(getYearStorageKey('chibo2_periodic_reports'), JSON.stringify(data)); } catch(e) {}
+      renderPeriodicTimeline();
+    }
+
+    function exportMonthlyTripleBundle() {
+      const data = savePeriodicData(false);
+      // 1. Đồng bộ nội dung chính từ Nghị quyết sang Báo cáo tháng nếu muốn thống nhất
+      if (data.nq.cttt) document.getElementById('pr-bc-cttt').value = data.nq.cttt;
+      if (data.nq.xddang) document.getElementById('pr-bc-xddang').value = data.nq.xddang;
+      if (data.nq.chuyenmon) document.getElementById('pr-bc-chuyenmon').value = data.nq.chuyenmon;
+      if (data.nq.phuonghuong) document.getElementById('pr-bc-trongtam').value = data.nq.phuonghuong;
+      const updated = savePeriodicData(false, 'done');
+
+      const mPad = String(updated.month).padStart(2, '0');
+      const stats = getMonthAttendanceStats(updated.month);
+      const zaloMsg = [
+        `📢 THÔNG BÁO SINH HOẠT & TRIỂN KHAI NGHỊ QUYẾT CHI BỘ 2 — THÁNG ${mPad}/${updated.year}`,
+        `━━━━━━━━━━━━━━━━━━`,
+        `Kính gửi: Toàn thể các đồng chí Đảng viên Chi bộ 2 — VietinBank CN Bảo Lộc 🌹`,
+        ``,
+        `📅 Ngày ban hành / họp: ${updated.date}`,
+        `👥 Sĩ số điểm danh: ${stats.present}/${stats.total} đồng chí (Vắng có phép: ${stats.excused})`,
+        `💰 Đảng phí tháng ${mPad}: ${stats.duesPaid}/${stats.total} đồng chí đã hoàn thành`,
+        ``,
+        `🎯 TRỌNG TÂM TRIỂN KHAI THÁNG TỚI:`,
+        `${updated.nq.phuonghuong}`,
+        ``,
+        `✅ Đề nghị các đồng chí nghiêm túc nghiên cứu Nghị quyết và triển khai thực hiện tốt nhiệm vụ được phân công.`,
+        `Trân trọng! — TM. Chi ủy Chi bộ 2`
+      ].join('\n');
+
+      // Đổ sẵn sang Tab 8 (Tin nhắn Emoji)
+      const tdEl = document.getElementById('tieuDeNotify');
+      const ndEl = document.getElementById('noiDungNotify');
+      const thEl = document.getElementById('thoiHanNotify');
+      if (tdEl) tdEl.value = `TRIỂN KHAI NGHỊ QUYẾT CHI BỘ 2 THÁNG ${mPad}/${updated.year}`;
+      if (ndEl) ndEl.value = updated.nq.phuonghuong;
+      if (thEl) thEl.value = updated.date;
+      if (typeof capNhatTinNhanNotify === 'function') capNhatTinNhanNotify();
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(zaloMsg).catch(() => {});
+      }
+
+      // 2. Xuất Word Nghị quyết tháng + Báo cáo tháng (cách nhau 600ms để trình duyệt tải cả 2 file)
+      exportPeriodicDoc('nq');
+      setTimeout(() => {
+        exportPeriodicDoc('bc');
+      }, 600);
+
+      renderPeriodicTimeline();
+      showToast(`🚀 Đã xuất Bộ 3 Hồ Sơ Tháng ${mPad}/${updated.year}: Copy Tin nhắn Zalo + Tải Word Nghị quyết & Báo cáo tháng!`, 'success');
     }
 
     function initPeriodicReportsView() {
       const data = loadPeriodicData();
       document.getElementById('pr-month').value = data.month || '11';
       document.getElementById('pr-quarter').value = data.quarter || 'IV';
-      document.getElementById('pr-year').value = data.year || '2026';
-      document.getElementById('pr-date').value = data.date || '28/11/2026';
+      document.getElementById('pr-year').value = data.year || getWorkingYear();
+      document.getElementById('pr-date').value = data.date || `28/11/${getWorkingYear()}`;
       document.getElementById('pr-doc-num').value = data.docNum || '11';
       document.getElementById('pr-vote-pct').value = data.votePct || '100';
 
@@ -9624,15 +10265,20 @@
           </label>
         `).join('');
       }
+      renderAttendanceMatrix();
+      renderPeriodicTimeline();
     }
 
-    function savePeriodicData(showMsg = false) {
+    function savePeriodicData(showMsg = false, markStatus = null) {
+      const prev = loadPeriodicData();
       const checkedIds = Array.from(document.querySelectorAll('.pr-ktgs-mem-chk:checked')).map(el => parseInt(el.value));
+      const mVal = document.getElementById('pr-month').value;
+      const qVal = document.getElementById('pr-quarter').value;
       const data = {
-        month: document.getElementById('pr-month').value,
-        quarter: document.getElementById('pr-quarter').value,
-        year: document.getElementById('pr-year').value.trim() || '2026',
-        date: document.getElementById('pr-date').value.trim() || '28/11/2026',
+        month: mVal,
+        quarter: qVal,
+        year: document.getElementById('pr-year').value.trim() || getWorkingYear(),
+        date: document.getElementById('pr-date').value.trim() || `28/11/${getWorkingYear()}`,
         docNum: document.getElementById('pr-doc-num').value.trim() || '01',
         votePct: document.getElementById('pr-vote-pct').value.trim() || '100',
         nq: {
@@ -9655,26 +10301,44 @@
           giamsat: document.getElementById('pr-ktgs-giamsat').value,
           danhgia: document.getElementById('pr-ktgs-danhgia').value,
           phuonghuong: document.getElementById('pr-ktgs-phuonghuong').value
-        }
+        },
+        history: prev.history || { months: {}, quarters: {} }
       };
-      try { localStorage.setItem('chibo2_periodic_reports', JSON.stringify(data)); } catch(e) {}
-      if (showMsg) showToast('✅ Đã lưu nội dung báo cáo & nghị quyết kỳ này!', 'success');
+      if (!data.history.months) data.history.months = {};
+      if (!data.history.quarters) data.history.quarters = {};
+      const oldMStatus = (data.history.months[mVal] && data.history.months[mVal].status) || 'draft';
+      data.history.months[mVal] = {
+        status: markStatus || (oldMStatus === 'none' ? 'draft' : oldMStatus),
+        updated_at: new Date().toISOString(),
+        nq: data.nq,
+        bc: data.bc
+      };
+      const oldQStatus = (data.history.quarters[qVal] && data.history.quarters[qVal].status) || 'draft';
+      data.history.quarters[qVal] = {
+        status: markStatus || (oldQStatus === 'none' ? 'draft' : oldQStatus),
+        updated_at: new Date().toISOString(),
+        ktgs: data.ktgs
+      };
+      try { localStorage.setItem(getYearStorageKey('chibo2_periodic_reports'), JSON.stringify(data)); } catch(e) {}
+      if (showMsg) showToast('✅ Đã lưu nội dung báo cáo & nghị quyết kỳ này vào Kho lưu trữ!', 'success');
       return data;
     }
 
     function switchPeriodicSubTab(key) {
-      ['nq', 'bc', 'ktgs'].forEach(k => {
+      ['nq', 'bc', 'ktgs', 'attendance', 'timeline'].forEach(k => {
         const pane = document.getElementById('pr-pane-' + k);
         const btn = document.getElementById('pr-subbtn-' + k);
         if (pane) pane.classList.toggle('hidden', k !== key);
         if (btn) {
           if (k === key) {
-            btn.className = 'px-4 py-2 rounded-lg text-xs font-extrabold bg-vtb-navy text-white shadow-sm transition flex items-center gap-2';
+            btn.className = 'px-3.5 py-2 rounded-lg text-xs font-extrabold bg-vtb-navy text-white shadow-sm transition flex items-center gap-1.5';
           } else {
-            btn.className = 'px-4 py-2 rounded-lg text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-2';
+            btn.className = 'px-3.5 py-2 rounded-lg text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition flex items-center gap-1.5';
           }
         }
       });
+      if (key === 'attendance') renderAttendanceMatrix();
+      if (key === 'timeline') renderPeriodicTimeline();
     }
 
     function clonePreviousPeriodicData() {
@@ -9686,18 +10350,20 @@
       const nextQ = ['I', 'II', 'III', 'IV'][Math.ceil(nextM / 3) - 1] || 'IV';
       document.getElementById('pr-quarter').value = nextQ;
       savePeriodicData(false);
+      renderAttendanceMatrix();
+      renderPeriodicTimeline();
       showToast(`Đã nhân bản nội dung sang Tháng ${String(nextM).padStart(2, '0')} (Quý ${nextQ})! Bạn chỉ cần sửa các điểm mới phát sinh.`, 'success');
     }
 
     function resetPeriodicToOfficialTemplate() {
       if (!confirm('Nạp lại toàn bộ khung chuẩn chính thống (HD 12-HD/BTCTW, QĐ 22-QĐ/TW)? Nội dung đang sửa sẽ được thay bằng khung mẫu chuẩn.')) return;
-      localStorage.removeItem('chibo2_periodic_reports');
+      localStorage.removeItem(getYearStorageKey('chibo2_periodic_reports'));
       initPeriodicReportsView();
       showToast('Đã nạp lại khung chuẩn chính thống của Đảng!', 'success');
     }
 
     function exportPeriodicDoc(kind) {
-      const data = savePeriodicData(false);
+      const data = savePeriodicData(false, 'done');
       const { dd, mm, yyyy } = parseMeetingDateParts(data.date);
       const monthPad = String(data.month).padStart(2, '0');
       const nextM = (parseInt(data.month, 10) % 12) + 1;
@@ -9705,8 +10371,9 @@
       const totalMem = appData.members.length;
       const officialCount = appData.members.filter(m => m.status === 'Chính thức').length;
       const probCount = totalMem - officialCount;
-      const presentCount = appData.members.filter(m => m.present !== false).length;
-      const absentCount = totalMem - presentCount;
+      const attStats = getMonthAttendanceStats(data.month);
+      const presentCount = attStats.present;
+      const absentCount = attStats.absent;
       const hostName = appData.meeting.host_name || 'Nguyễn Thi Thao';
       const secName = appData.meeting.secretary_name || 'Ngô Thị Kim Ngân';
 

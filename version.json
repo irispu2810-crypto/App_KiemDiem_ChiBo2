@@ -1,5 +1,5 @@
 {
-  "version": "2026.11.29.05",
-  "updated_at": "2026-11-25 11:25",
-  "changelog": "Lưu chi tiết điểm từng tiêu chí 100đ, tổng hợp động kết quả bỏ phiếu trong Biên bản và chuẩn hóa xuất Word Mẫu 01/02A/02B theo HD 05-HD/VPTW"
+  "version": "2026.12.20.01",
+  "updated_at": "2026-12-20 21:55",
+  "changelog": "Sửa 5 lỗi kỹ thuật & bảo mật (QR Tab 8, trùng ID, phân quyền Tab, Cloud toggle), thêm chuyển Năm công tác 2026/2027, Sao lưu JSON 1-Click, Sổ Điểm danh & Đảng phí 12 tháng, Lịch nhắc việc Chi bộ và Xuất Bộ 3 Hồ sơ tháng"
 }
