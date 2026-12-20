@@ -587,7 +587,7 @@
           class="btn-3d bg-slate-800/90 hover:bg-slate-700 text-blue-200 border border-blue-400/30 text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 transition"
           title="Kiểm tra phiên bản mới nhất">
           <i class="fa-solid fa-arrows-rotate text-xs text-cyan-300"></i>
-          <span id="header-app-version" class="hidden md:inline">v2026.12.20.01</span>
+          <span id="header-app-version" class="hidden md:inline">v2026.12.20.02</span>
         </button>
 
         <button onclick="openQRModal()"
@@ -3290,7 +3290,7 @@
     // ==========================================
     // HỆ THỐNG TỰ ĐỘNG CẬP NHẬT PHIÊN BẢN MỚI (AUTO-UPDATE)
     // ==========================================
-    const APP_VERSION = '2026.12.20.01';
+    const APP_VERSION = '2026.12.20.02';
 
     function checkForAppUpdate(manual = false) {
       if (!window.location.protocol.startsWith('http')) {
@@ -5179,18 +5179,18 @@
               <td style="width:34%; border:1px solid #000; padding:8px; text-align:center; vertical-align:top;">
                 <div style="font-weight:bold;">XÁC NHẬN CỦA CẤP ỦY CƠ SỞ</div>
                 <div style="font-style:italic; font-size:11pt;">(Ký, đóng dấu, ghi rõ họ và tên)</div>
-                <div style="height:100px;"></div>
+                <p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p>
               </td>
               <td style="width:33%; border:1px solid #000; padding:8px; text-align:center; vertical-align:top;">
                 <div style="font-weight:bold;">XÁC NHẬN CỦA CHI ỦY CHI BỘ</div>
                 <div style="font-style:italic; font-size:11pt;">(Ký, ghi rõ họ và tên)</div>
-                <div style="height:100px;"></div>
+                <p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p>
                 <div style="font-weight:bold;">${appData.meeting.host_name || 'Nguyễn Thi Thao'}</div>
               </td>
               <td style="width:33%; border:1px solid #000; padding:8px; text-align:center; vertical-align:top;">
                 <div style="font-weight:bold;">NGƯỜI KHAI</div>
                 <div style="font-style:italic; font-size:11pt;">(Ký, ghi rõ họ tên)</div>
-                <div style="height:100px;"></div>
+                <p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p>
                 <div style="font-weight:bold;">${isBlank ? '' : fullName}</div>
               </td>
             </tr>
@@ -5282,7 +5282,7 @@
                 <div style="font-weight:bold; font-size:13pt;">T/M CHI BỘ 2</div>
                 <div style="font-weight:bold; font-size:13pt;">BÍ THƯ</div>
                 <div style="font-style:italic; font-size:11pt;">(Ký, ghi rõ họ tên và đóng dấu)</div>
-                <div style="height:100px;"></div>
+                <p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p>
                 <div style="font-weight:bold; font-size:13pt; text-transform:uppercase;">${appData.meeting.host_name || 'Nguyễn Thi Thao'}</div>
               </td>
             </tr>
@@ -5810,7 +5810,7 @@
                 <td style="width:55%; text-align:center;">
                   <div style="font-weight:bold; text-transform:uppercase;">T/M TẬP THỂ LÃNH ĐẠO, QUẢN LÝ</div>
                   <div style="font-style:italic; font-size:11pt;">(Ký, ghi rõ họ tên và đóng dấu)</div>
-                  <div style="height:100px;"></div>
+                  <p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p>
                   <div style="font-weight:bold; text-transform:uppercase;">${appData.meeting.host_name || 'Nguyễn Thi Thao'}</div>
                 </td>
               </tr>
@@ -5932,7 +5932,7 @@
               <td style="width: 50%; text-align: center;">
                 <div style="font-weight: bold; text-transform: uppercase;">NGƯỜI TỰ KIỂM ĐIỂM</div>
                 <div style="font-style: italic; font-size: 11pt;">(Ký, ghi rõ họ tên)</div>
-                <div style="height: 100px;"></div>
+                <p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p>
                 <div style="font-weight: bold; text-transform: uppercase;">${mem.name}</div>
               </td>
             </tr>
@@ -5948,7 +5948,7 @@
               <td style="width: 55%; text-align: center;">
                 <div style="font-weight: bold; text-transform: uppercase;">THỦ TRƯỞNG CƠ QUAN, ĐƠN VỊ</div>
                 <div style="font-style: italic; font-size: 11pt;">(Xác lập thời điểm, ký, ghi rõ họ tên và đóng dấu)</div>
-                <div style="height: 100px;"></div>
+                <p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p>
               </td>
             </tr>
           </table>
@@ -5962,7 +5962,7 @@
               <td style="width: 55%; text-align: center;">
                 <div style="font-weight: bold; text-transform: uppercase;">T/M CHI ỦY (CHI BỘ)</div>
                 <div style="font-style: italic; font-size: 11pt;">(Xác lập thời điểm, ký, ghi rõ họ tên)</div>
-                <div style="height: 100px;"></div>
+                <p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p>
                 <div style="font-weight: bold; text-transform: uppercase;">${appData.meeting.host_name || 'Nguyễn Thi Thao'}</div>
               </td>
             </tr>
@@ -5975,7 +5975,7 @@
               <td style="width: 55%; text-align: center;">
                 <div style="font-weight: bold; text-transform: uppercase;">T/M ĐẢNG ỦY</div>
                 <div style="font-style: italic; font-size: 11pt;">(Xác lập thời điểm, ký, ghi rõ họ tên và đóng dấu)</div>
-                <div style="height: 100px;"></div>
+                <p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p>
               </td>
             </tr>
           </table>
@@ -10421,20 +10421,41 @@
             <p style="text-align:justify;">1. Giao cho Chi ủy (Bí thư, Phó Bí thư) cụ thể hóa Nghị quyết này thành chương trình công tác để chỉ đạo đảng viên triển khai thực hiện hiệu quả.</p>
             <p style="text-align:justify;">2. Toàn thể đảng viên trong Chi bộ 2 có trách nhiệm quán triệt, thực hiện nghiêm túc Nghị quyết này.</p>
             <p style="text-align:justify;">3. Nghị quyết này đã được Chi bộ 2 thảo luận, biểu quyết thông qua ngày ${dd} tháng ${mm} năm ${yyyy} với tỷ lệ biểu quyết tán thành đạt <strong>${data.votePct}%</strong> trên tổng số đảng viên chính thức dự họp.</p>
-            <table style="width:100%; margin-top:16px; page-break-inside:avoid;">
+            <table style="width:100%; border-collapse:collapse; margin-top:18px; page-break-inside:avoid;">
               <tr>
-                <td style="width:50%; text-align:center; vertical-align:top;">
-                  <div style="font-weight:bold;">T/M THƯ KÝ CUỘC HỌP</div>
-                  <div style="font-style:italic; font-size:11pt;">(Ký, ghi rõ họ tên)</div>
-                  <div style="height:100px;"></div>
-                  <div style="font-weight:bold; text-transform:uppercase;">${secName}</div>
+                <td style="width:48%; text-align:center; vertical-align:top; padding:0 8px;">
+                  <p style="margin:0; font-weight:bold; font-size:13pt;">THƯ KÝ CUỘC HỌP</p>
+                  <p style="margin:0; font-size:13pt;">&nbsp;</p>
+                  <p style="margin:2px 0 0 0; font-style:italic; font-size:12pt;">(Ký, ghi rõ họ tên)</p>
                 </td>
-                <td style="width:50%; text-align:center; vertical-align:top;">
-                  <div style="font-weight:bold;">T/M CHI ỦY (CHI BỘ 2)</div>
-                  <div style="font-weight:bold;">BÍ THƯ</div>
-                  <div style="font-style:italic; font-size:11pt;">(Ký, ghi rõ họ tên và đóng dấu)</div>
-                  <div style="height:100px;"></div>
-                  <div style="font-weight:bold; text-transform:uppercase;">${hostName}</div>
+                <td style="width:52%; text-align:center; vertical-align:top; padding:0 8px;">
+                  <p style="margin:0; font-weight:bold; font-size:13pt;">T/M CHI ỦY CHI BỘ 2</p>
+                  <p style="margin:0; font-weight:bold; font-size:13pt;">BÍ THƯ</p>
+                  <p style="margin:2px 0 0 0; font-style:italic; font-size:12pt;">(Ký, ghi rõ họ tên và đóng dấu)</p>
+                </td>
+              </tr>
+              <tr>
+                <td style="width:48%; text-align:center; padding:0;">
+                  <p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p>
+                  <p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p>
+                  <p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p>
+                  <p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p>
+                  <p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p>
+                </td>
+                <td style="width:52%; text-align:center; padding:0;">
+                  <p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p>
+                  <p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p>
+                  <p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p>
+                  <p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p>
+                  <p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p>
+                </td>
+              </tr>
+              <tr>
+                <td style="width:48%; text-align:center; vertical-align:bottom; padding:0 8px;">
+                  <p style="margin:0; font-weight:bold; font-size:13pt; text-transform:uppercase;">${secName}</p>
+                </td>
+                <td style="width:52%; text-align:center; vertical-align:bottom; padding:0 8px;">
+                  <p style="margin:0; font-weight:bold; font-size:13pt; text-transform:uppercase;">${hostName}</p>
                 </td>
               </tr>
             </table>
@@ -10472,7 +10493,7 @@
                   <div style="font-weight:bold;">TM. CHI ỦY CHI BỘ 2</div>
                   <div style="font-weight:bold;">BÍ THƯ</div>
                   <div style="font-style:italic; font-size:11pt;">(Ký, ghi rõ họ tên và đóng dấu)</div>
-                  <div style="height:100px;"></div>
+                  <p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p>
                   <div style="font-weight:bold; text-transform:uppercase;">${hostName}</div>
                 </td>
               </tr>
@@ -10517,7 +10538,7 @@
                   <div style="font-weight:bold;">T/M CHI BỘ 2</div>
                   <div style="font-weight:bold;">BÍ THƯ</div>
                   <div style="font-style:italic; font-size:11pt;">(Ký, ghi rõ họ tên và đóng dấu)</div>
-                  <div style="height:100px;"></div>
+                  <p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p>
                   <div style="font-weight:bold; text-transform:uppercase;">${hostName}</div>
                 </td>
               </tr>
