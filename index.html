@@ -587,7 +587,7 @@
           class="btn-3d bg-slate-800/90 hover:bg-slate-700 text-blue-200 border border-blue-400/30 text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 transition"
           title="Kiểm tra phiên bản mới nhất">
           <i class="fa-solid fa-arrows-rotate text-xs text-cyan-300"></i>
-          <span id="header-app-version" class="hidden md:inline">v2026.12.20.03</span>
+          <span id="header-app-version" class="hidden md:inline">v2026.12.20.04</span>
         </button>
 
         <button onclick="openQRModal()"
@@ -2335,7 +2335,13 @@
           </div>
           <div>
             <label class="block font-bold text-slate-600 mb-1">Ngày họp / ký:</label>
-            <input type="text" id="pr-date" value="28/11/2026" oninput="savePeriodicData(false)" class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 font-semibold bg-white" placeholder="DD/MM/YYYY">
+            <div class="relative flex items-center">
+              <input type="text" id="pr-date" value="28/11/2026" oninput="syncPeriodicDatePickerFromText(); savePeriodicData(false)" class="w-full border border-slate-300 rounded-lg pl-2.5 pr-8 py-1.5 font-semibold bg-white" placeholder="DD/MM/YYYY">
+              <button type="button" onclick="openPeriodicDatePicker()" class="absolute right-1.5 top-1/2 -translate-y-1/2 text-vtb-navy hover:text-vtb-red p-1 rounded transition" title="Bấm để sổ lịch chọn ngày">
+                <i class="fa-regular fa-calendar-days text-sm"></i>
+              </button>
+              <input type="date" id="pr-date-picker" onchange="onPeriodicDatePicked(this.value)" class="sr-only" tabindex="-1" aria-label="Chọn ngày từ lịch">
+            </div>
           </div>
           <div>
             <label class="block font-bold text-slate-600 mb-1">Số văn bản:</label>
@@ -3336,7 +3342,7 @@
     // ==========================================
     // HỆ THỐNG TỰ ĐỘNG CẬP NHẬT PHIÊN BẢN MỚI (AUTO-UPDATE)
     // ==========================================
-    const APP_VERSION = '2026.12.20.03';
+    const APP_VERSION = '2026.12.20.04';
 
     function checkForAppUpdate(manual = false) {
       if (!window.location.protocol.startsWith('http')) {
@@ -10452,12 +10458,59 @@
       showToast(`🚀 Đã xuất Bộ 3 Hồ Sơ Tháng ${mPad}/${updated.year}: Copy Tin nhắn Zalo + Tải Word Nghị quyết & Báo cáo tháng!`, 'success');
     }
 
+    function syncPeriodicDatePickerFromText() {
+      const txtEl = document.getElementById('pr-date');
+      const picker = document.getElementById('pr-date-picker');
+      if (!txtEl || !picker) return;
+      const m = (txtEl.value || '').trim().match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+      if (m) {
+        const dd = m[1].padStart(2, '0');
+        const mm = m[2].padStart(2, '0');
+        const yyyy = m[3];
+        picker.value = `${yyyy}-${mm}-${dd}`;
+      }
+    }
+
+    function openPeriodicDatePicker() {
+      syncPeriodicDatePickerFromText();
+      const picker = document.getElementById('pr-date-picker');
+      if (!picker) return;
+      if (typeof picker.showPicker === 'function') {
+        try {
+          picker.showPicker();
+          return;
+        } catch (e) {}
+      }
+      picker.focus();
+      picker.click();
+    }
+
+    function onPeriodicDatePicked(isoVal) {
+      if (!isoVal) return;
+      const parts = isoVal.split('-');
+      if (parts.length !== 3) return;
+      const [yyyy, mm, dd] = parts;
+      const txtEl = document.getElementById('pr-date');
+      if (txtEl) txtEl.value = `${dd}/${mm}/${yyyy}`;
+      const mNum = parseInt(mm, 10);
+      const mSel = document.getElementById('pr-month');
+      if (mSel && mNum >= 1 && mNum <= 12) mSel.value = String(mNum);
+      const qSel = document.getElementById('pr-quarter');
+      if (qSel && mNum >= 1 && mNum <= 12) qSel.value = ['I', 'II', 'III', 'IV'][Math.ceil(mNum / 3) - 1] || 'IV';
+      const yEl = document.getElementById('pr-year');
+      if (yEl) yEl.value = yyyy;
+      savePeriodicData(false);
+      renderAttendanceMatrix();
+      renderPeriodicTimeline();
+    }
+
     function initPeriodicReportsView() {
       const data = loadPeriodicData();
       document.getElementById('pr-month').value = data.month || '11';
       document.getElementById('pr-quarter').value = data.quarter || 'IV';
       document.getElementById('pr-year').value = data.year || getWorkingYear();
       document.getElementById('pr-date').value = data.date || `28/11/${getWorkingYear()}`;
+      syncPeriodicDatePickerFromText();
       document.getElementById('pr-doc-num').value = data.docNum || '11';
       document.getElementById('pr-vote-pct').value = data.votePct || '100';
 
