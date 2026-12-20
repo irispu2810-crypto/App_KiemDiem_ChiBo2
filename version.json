@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.20.02",
+  "version": "2026.12.20.03",
   "updated_at": "2026-12-20 21:55",
   "changelog": "Sửa 5 lỗi kỹ thuật & bảo mật (QR Tab 8, trùng ID, phân quyền Tab, Cloud toggle), thêm chuyển Năm công tác 2026/2027, Sao lưu JSON 1-Click, Sổ Điểm danh & Đảng phí 12 tháng, Lịch nhắc việc Chi bộ và Xuất Bộ 3 Hồ sơ tháng"
 }

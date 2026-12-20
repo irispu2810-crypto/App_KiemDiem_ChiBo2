@@ -587,7 +587,7 @@
           class="btn-3d bg-slate-800/90 hover:bg-slate-700 text-blue-200 border border-blue-400/30 text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 transition"
           title="Kiểm tra phiên bản mới nhất">
           <i class="fa-solid fa-arrows-rotate text-xs text-cyan-300"></i>
-          <span id="header-app-version" class="hidden md:inline">v2026.12.20.02</span>
+          <span id="header-app-version" class="hidden md:inline">v2026.12.20.03</span>
         </button>
 
         <button onclick="openQRModal()"
@@ -2422,10 +2422,56 @@
             <label class="block text-xs font-bold text-slate-700 mb-1">III. Trọng tâm công tác tháng tới:</label>
             <textarea id="pr-bc-trongtam" rows="4" oninput="savePeriodicData(false)" class="w-full border border-slate-300 rounded-lg p-2.5 text-xs"></textarea>
           </div>
+
+          <!-- BẢNG CHẤM ĐIỂM CHẤT LƯỢNG SINH HOẠT CHI BỘ HÀNG THÁNG (THANG 100Đ - HD 12-HD/BTCTW) -->
+          <div class="border border-blue-200 rounded-xl bg-blue-50/40 p-4 space-y-3">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-blue-200/70 pb-3">
+              <div>
+                <h3 class="text-xs sm:text-sm font-extrabold text-vtb-navy flex items-center gap-1.5">
+                  <i class="fa-solid fa-star-half-stroke text-amber-500"></i>
+                  <span>IV. Bảng Chấm Điểm Chất Lượng Sinh Hoạt Chi Bộ Tháng (Thang 100đ — HD 12-HD/BTCTW)</span>
+                </h3>
+                <p class="text-[11px] text-slate-500 mt-0.5">Tự động cộng điểm theo 7 nhóm tiêu chí chính thống và xếp loại (Tốt: 90–100đ • Khá: 70–89đ • Trung bình: 50–69đ • Kém: &lt;50đ).</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <div class="px-3 py-1.5 rounded-xl bg-white border border-blue-200 shadow-xs text-xs font-extrabold text-vtb-navy flex items-center gap-2">
+                  <span>Tổng điểm:</span>
+                  <span id="pr-bc-score-total" class="text-base text-vtb-red">96</span><span>/100</span>
+                  <span id="pr-bc-score-rank" class="px-2 py-0.5 rounded-full text-[11px] bg-emerald-100 text-emerald-800">Loại Tốt</span>
+                </div>
+                <button type="button" onclick="quickFillMonthlyScores('default')" class="px-2.5 py-1.5 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-lg text-[11px] font-bold transition">Mặc định (96đ)</button>
+                <button type="button" onclick="quickFillMonthlyScores('max')" class="px-2.5 py-1.5 bg-emerald-100 hover:bg-emerald-200 text-emerald-900 rounded-lg text-[11px] font-bold transition">Tối đa (100đ)</button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto bg-white rounded-xl border border-slate-200">
+              <table class="w-full text-xs border-collapse">
+                <thead class="bg-vtb-navy text-white">
+                  <tr>
+                    <th class="p-2 text-center w-12">TT</th>
+                    <th class="p-2 text-left">Nội dung, tiêu chí đánh giá chất lượng sinh hoạt tháng</th>
+                    <th class="p-2 text-center w-20">Tối đa</th>
+                    <th class="p-2 text-center w-28">Chi bộ chấm</th>
+                  </tr>
+                </thead>
+                <tbody id="pr-bc-scoring-tbody" class="divide-y divide-slate-200"></tbody>
+              </table>
+            </div>
+
+            <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+              <input type="checkbox" id="pr-bc-include-score" checked onchange="savePeriodicData(false)" class="accent-vtb-navy w-4 h-4">
+              <span>Tự động đính kèm Bảng chấm điểm 100đ vào cuối file Word Báo cáo tháng</span>
+            </label>
+          </div>
+
           <div class="flex flex-wrap gap-2 pt-1">
             <button type="button" onclick="exportPeriodicDoc('bc')" class="px-5 py-2.5 bg-vtb-navy hover:bg-blue-900 text-white rounded-xl text-xs font-extrabold flex items-center gap-2 shadow transition">
               <i class="fa-solid fa-file-word"></i>
-              <span>Xuất Word Báo Cáo Tháng Chuẩn NĐ 30 (.doc)</span>
+              <span>Xuất Word Báo Cáo Tháng (Kèm Bảng Điểm) (.doc)</span>
+            </button>
+            <button type="button" onclick="exportPeriodicDoc('bc_score')" class="px-4 py-2.5 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-extrabold flex items-center gap-2 shadow transition">
+              <i class="fa-solid fa-file-lines"></i>
+              <span>Xuất Riêng Phiếu Chấm Điểm Tháng (.doc)</span>
             </button>
           </div>
         </div>
@@ -3290,7 +3336,7 @@
     // ==========================================
     // HỆ THỐNG TỰ ĐỘNG CẬP NHẬT PHIÊN BẢN MỚI (AUTO-UPDATE)
     // ==========================================
-    const APP_VERSION = '2026.12.20.02';
+    const APP_VERSION = '2026.12.20.03';
 
     function checkForAppUpdate(manual = false) {
       if (!window.location.protocol.startsWith('http')) {
@@ -9834,6 +9880,180 @@
     // ==========================================
     // TAB 9: BÁO CÁO THÁNG, GIÁM SÁT QUÝ & NGHỊ QUYẾT CHI BỘ 2
     // ==========================================
+    const MONTHLY_SCORING_CRITERIA = [
+      { id: 'c1', group: 'I', groupTitle: 'Chấp hành thời gian, thời lượng sinh hoạt', text: 'Tổ chức sinh hoạt đúng kỳ quy định; đảm bảo thời lượng từ 90 phút trở lên (chuyên đề từ 120 phút)', max: 5, def: 5 },
+      { id: 'c2', group: 'II', groupTitle: 'Tỷ lệ đảng viên dự sinh hoạt chi bộ', text: 'Tỷ lệ đảng viên dự sinh hoạt đạt từ 90% trở lên; không có đảng viên vắng mặt không lý do', max: 5, def: 5 },
+      { id: 'c3', group: 'III', groupTitle: 'Công tác chuẩn bị sinh hoạt chi bộ', text: 'Cấp ủy/Bí thư chuẩn bị nội dung đúng, đủ, có trọng tâm, sát thực tiễn đơn vị VietinBank', max: 4, def: 4 },
+      { id: 'c4', group: 'III', groupTitle: '', text: 'Có họp Chi ủy trước kỳ sinh hoạt; phân công nhiệm vụ rõ ràng và có dự thảo nghị quyết', max: 3, def: 3 },
+      { id: 'c5', group: 'III', groupTitle: '', text: 'Thông báo kịp thời gian, địa điểm, tài liệu (qua Zalo/ứng dụng số); thu nộp đảng phí đầy đủ', max: 3, def: 3 },
+      { id: 'c6', group: 'IV', groupTitle: 'Tổ chức và điều hành sinh hoạt chi bộ', text: 'Thực hiện đầy đủ trình tự, thủ tục sinh hoạt chi bộ theo quy định', max: 5, def: 5 },
+      { id: 'c7', group: 'IV', groupTitle: '', text: 'Đánh giá kết quả tháng trước và nhiệm vụ tháng tới có trọng tâm, giải pháp khả thi', max: 15, def: 14 },
+      { id: 'c8', group: 'IV', groupTitle: '', text: 'Điều hành của Bí thư/Chủ trì dân chủ, gợi mở tốt; đảng viên thảo luận sôi nổi, thẳng thắn', max: 10, def: 9 },
+      { id: 'c9', group: 'IV', groupTitle: '', text: 'Tổng hợp đầy đủ ý kiến, kết luận rõ ràng; biểu quyết thông qua nghị quyết chi bộ đúng quy định', max: 5, def: 5 },
+      { id: 'c10', group: 'V', groupTitle: 'Đảm bảo nguyên tắc tổ chức, sinh hoạt Đảng', text: 'Thực hiện nghiêm nguyên tắc tập trung dân chủ, tự phê bình và phê bình; chống nể nang, né tránh', max: 10, def: 10 },
+      { id: 'c11', group: 'VI', groupTitle: 'Kết quả lãnh đạo thực hiện nghị quyết kỳ trước', text: 'Hoàn thành đạt hiệu quả cao (từ 90% trở lên) các chỉ tiêu, nhiệm vụ Nghị quyết tháng trước đề ra', max: 30, def: 28 },
+      { id: 'c12', group: 'VII', groupTitle: 'Biểu dương, nhắc nhở và hoàn thiện hồ sơ', text: 'Có biểu dương đảng viên tiêu biểu, nhắc nhở tồn tại (nếu có); ghi biên bản, lưu trữ hồ sơ đầy đủ', max: 5, def: 5 }
+    ];
+
+    function getDefaultMonthlyScores(mode = 'default') {
+      const obj = {};
+      MONTHLY_SCORING_CRITERIA.forEach(c => {
+        obj[c.id] = mode === 'max' ? c.max : c.def;
+      });
+      return obj;
+    }
+
+    function getMonthlyScoreSummary(scoresObj) {
+      const s = scoresObj || getDefaultMonthlyScores('default');
+      let total = 0;
+      MONTHLY_SCORING_CRITERIA.forEach(c => {
+        const val = parseFloat(s[c.id]);
+        total += isNaN(val) ? c.def : Math.max(0, Math.min(c.max, val));
+      });
+      total = Math.round(total * 10) / 10;
+      let rank = 'Loại Kém', badgeCls = 'bg-rose-100 text-rose-800';
+      if (total >= 90) { rank = 'Loại Tốt'; badgeCls = 'bg-emerald-100 text-emerald-800'; }
+      else if (total >= 70) { rank = 'Loại Khá'; badgeCls = 'bg-blue-100 text-blue-800'; }
+      else if (total >= 50) { rank = 'Loại Trung bình'; badgeCls = 'bg-amber-100 text-amber-800'; }
+      return { total, rank, badgeCls };
+    }
+
+    function renderMonthlyScoringTable(scoresObj) {
+      const tbody = document.getElementById('pr-bc-scoring-tbody');
+      if (!tbody) return;
+      const s = Object.assign(getDefaultMonthlyScores('default'), scoresObj || {});
+      let html = '';
+      let lastGroup = '';
+      MONTHLY_SCORING_CRITERIA.forEach((c, idx) => {
+        if (c.group !== lastGroup) {
+          lastGroup = c.group;
+          const groupMax = MONTHLY_SCORING_CRITERIA.filter(x => x.group === c.group).reduce((acc, x) => acc + x.max, 0);
+          html += `
+            <tr class="bg-slate-100/90 font-extrabold text-vtb-navy">
+              <td class="p-2 text-center">${c.group}</td>
+              <td class="p-2">${c.groupTitle}</td>
+              <td class="p-2 text-center">${String(groupMax).padStart(2, '0')}</td>
+              <td class="p-2 text-center text-slate-400">—</td>
+            </tr>
+          `;
+        }
+        const val = s[c.id] !== undefined ? s[c.id] : c.def;
+        html += `
+          <tr class="hover:bg-blue-50/40">
+            <td class="p-2 text-center text-slate-500">${idx + 1}</td>
+            <td class="p-2 text-slate-700">${c.text}</td>
+            <td class="p-2 text-center font-bold text-slate-600">${String(c.max).padStart(2, '0')}</td>
+            <td class="p-1.5 text-center">
+              <input type="number" id="pr-bc-score-${c.id}" min="0" max="${c.max}" step="0.5" value="${val}"
+                oninput="updateMonthlyScoreInput('${c.id}', ${c.max})"
+                class="w-16 text-center font-extrabold text-vtb-navy border border-slate-300 rounded-lg py-1 bg-white focus:ring-2 focus:ring-vtb-navy outline-none">
+            </td>
+          </tr>
+        `;
+      });
+      tbody.innerHTML = html;
+      refreshMonthlyScoreBadge();
+    }
+
+    function collectMonthlyScoresFromInputs() {
+      const scores = {};
+      MONTHLY_SCORING_CRITERIA.forEach(c => {
+        const el = document.getElementById('pr-bc-score-' + c.id);
+        let v = el ? parseFloat(el.value) : c.def;
+        if (isNaN(v)) v = 0;
+        if (v < 0) v = 0;
+        if (v > c.max) v = c.max;
+        scores[c.id] = v;
+      });
+      return scores;
+    }
+
+    function refreshMonthlyScoreBadge() {
+      const sum = getMonthlyScoreSummary(collectMonthlyScoresFromInputs());
+      const totEl = document.getElementById('pr-bc-score-total');
+      const rankEl = document.getElementById('pr-bc-score-rank');
+      if (totEl) totEl.textContent = sum.total;
+      if (rankEl) {
+        rankEl.textContent = sum.rank;
+        rankEl.className = `px-2 py-0.5 rounded-full text-[11px] font-extrabold ${sum.badgeCls}`;
+      }
+    }
+
+    function updateMonthlyScoreInput(cid, maxVal) {
+      const el = document.getElementById('pr-bc-score-' + cid);
+      if (el) {
+        let v = parseFloat(el.value);
+        if (!isNaN(v) && v > maxVal) el.value = maxVal;
+        if (!isNaN(v) && v < 0) el.value = 0;
+      }
+      refreshMonthlyScoreBadge();
+      savePeriodicData(false);
+    }
+
+    function quickFillMonthlyScores(mode) {
+      const scores = getDefaultMonthlyScores(mode);
+      renderMonthlyScoringTable(scores);
+      savePeriodicData(false);
+      showToast(mode === 'max' ? 'Đã điền điểm tối đa 100/100!' : 'Đã nạp điểm mẫu mặc định 96/100 (Loại Tốt)!', 'info');
+    }
+
+    function buildMonthlyScoreWordTableHtml(scoresObj) {
+      const s = Object.assign(getDefaultMonthlyScores('default'), scoresObj || {});
+      const sum = getMonthlyScoreSummary(s);
+      let rows = '';
+      let lastGroup = '';
+      MONTHLY_SCORING_CRITERIA.forEach(c => {
+        if (c.group !== lastGroup) {
+          lastGroup = c.group;
+          const groupItems = MONTHLY_SCORING_CRITERIA.filter(x => x.group === c.group);
+          const groupMax = groupItems.reduce((acc, x) => acc + x.max, 0);
+          const groupGot = Math.round(groupItems.reduce((acc, x) => acc + (parseFloat(s[x.id]) || 0), 0) * 10) / 10;
+          rows += `
+            <tr style="background:#f2f5f9; font-weight:bold;">
+              <td style="border:1px solid #000; text-align:center; padding:4px;">${c.group}</td>
+              <td style="border:1px solid #000; padding:4px;">${c.groupTitle}</td>
+              <td style="border:1px solid #000; text-align:center; padding:4px;">${String(groupMax).padStart(2, '0')}</td>
+              <td style="border:1px solid #000; text-align:center; padding:4px;">${groupGot}</td>
+              <td style="border:1px solid #000; text-align:center; padding:4px;"></td>
+            </tr>
+          `;
+        }
+        const val = s[c.id] !== undefined ? s[c.id] : c.def;
+        rows += `
+          <tr>
+            <td style="border:1px solid #000; text-align:center; padding:4px;">-</td>
+            <td style="border:1px solid #000; padding:4px; text-align:justify;">${c.text}</td>
+            <td style="border:1px solid #000; text-align:center; padding:4px; font-style:italic;">${String(c.max).padStart(2, '0')}</td>
+            <td style="border:1px solid #000; text-align:center; padding:4px;">${val}</td>
+            <td style="border:1px solid #000; text-align:center; padding:4px;"></td>
+          </tr>
+        `;
+      });
+      const chk = (label) => (sum.rank === label ? '☑' : '☐');
+      return `
+        <table style="width:100%; border-collapse:collapse; margin-top:6px; font-size:12pt;">
+          <thead>
+            <tr style="background:#e8eef5; font-weight:bold;">
+              <th style="border:1px solid #000; padding:5px; width:7%;">TT</th>
+              <th style="border:1px solid #000; padding:5px; width:55%;">Nội dung, tiêu chí đánh giá</th>
+              <th style="border:1px solid #000; padding:5px; width:12%;">Điểm tối đa</th>
+              <th style="border:1px solid #000; padding:5px; width:13%;">Chi bộ tự chấm</th>
+              <th style="border:1px solid #000; padding:5px; width:13%;">Cấp ủy trên chấm</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows}
+            <tr style="font-weight:bold; background:#f8fafc;">
+              <td colspan="2" style="border:1px solid #000; text-align:center; padding:5px;">TỔNG CỘNG ĐIỂM</td>
+              <td style="border:1px solid #000; text-align:center; padding:5px;">100</td>
+              <td style="border:1px solid #000; text-align:center; padding:5px;">${sum.total} / 100</td>
+              <td style="border:1px solid #000; text-align:center; padding:5px;">... / 100</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="margin-top:8px;"><strong>Kết quả tự xếp loại chất lượng sinh hoạt tháng:</strong> ${chk('Loại Tốt')} Loại Tốt (90–100đ) &nbsp;&nbsp; ${chk('Loại Khá')} Loại Khá (70–89đ) &nbsp;&nbsp; ${chk('Loại Trung bình')} Trung bình (50–69đ) &nbsp;&nbsp; ${chk('Loại Kém')} Kém (&lt;50đ)</p>
+      `;
+    }
     function getDefaultPeriodicData() {
       const m = appData.meeting || {};
       const dateStr = m.date || '28/11/2026';
@@ -10092,6 +10312,7 @@
         const rec = (data.history && data.history.months && data.history.months[m]) || null;
         const st = rec ? (rec.status || 'draft') : 'none';
         const stats = getMonthAttendanceStats(idx + 1);
+        const mScoreSum = rec && rec.bc && rec.bc.scores ? getMonthlyScoreSummary(rec.bc.scores) : null;
         return `
           <div class="border rounded-xl p-2.5 bg-white hover:border-vtb-navy transition flex flex-col justify-between gap-2 ${String(data.month) === m ? 'ring-2 ring-vtb-navy/40 border-vtb-navy' : 'border-slate-200'}">
             <div class="flex items-center justify-between">
@@ -10099,6 +10320,7 @@
               ${statusBadge(st)}
             </div>
             <div class="text-[11px] text-slate-500">Có mặt: <strong>${stats.present}/${stats.total}</strong> • ĐP: <strong>${stats.duesPaid}/${stats.total}</strong></div>
+            ${mScoreSum ? `<div class="text-[11px] font-bold text-emerald-700">⭐ ${mScoreSum.total}đ • ${mScoreSum.rank}</div>` : ''}
             <div class="flex items-center gap-1 pt-1">
               <button type="button" onclick="openPeriodicMonthFromHistory(${idx + 1})" class="flex-1 text-[11px] font-bold bg-blue-50 hover:bg-blue-100 text-vtb-navy py-1 rounded-lg transition">Mở kỳ</button>
               <button type="button" onclick="cyclePeriodicHistoryStatus('months', '${m}')" class="text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-1 rounded-lg transition" title="Đổi trạng thái">↻</button>
@@ -10146,6 +10368,7 @@
         document.getElementById('pr-bc-chuyenmon').value = savedSnap.bc.chuyenmon || '';
         document.getElementById('pr-bc-doanthe').value = savedSnap.bc.doanthe || '';
         document.getElementById('pr-bc-trongtam').value = savedSnap.bc.trongtam || '';
+        renderMonthlyScoringTable(savedSnap.bc.scores || getDefaultMonthlyScores('default'));
       }
       savePeriodicData(false);
       switchPeriodicSubTab('nq');
@@ -10249,6 +10472,9 @@
       document.getElementById('pr-bc-chuyenmon').value = data.bc.chuyenmon || '';
       document.getElementById('pr-bc-doanthe').value = data.bc.doanthe || '';
       document.getElementById('pr-bc-trongtam').value = data.bc.trongtam || '';
+      const incChk = document.getElementById('pr-bc-include-score');
+      if (incChk) incChk.checked = data.bc.includeScore !== false;
+      renderMonthlyScoringTable(data.bc.scores || getDefaultMonthlyScores('default'));
 
       document.getElementById('pr-ktgs-kiemtra').value = data.ktgs.kiemtra || '';
       document.getElementById('pr-ktgs-giamsat').value = data.ktgs.giamsat || '';
@@ -10293,7 +10519,9 @@
           xddang: document.getElementById('pr-bc-xddang').value,
           chuyenmon: document.getElementById('pr-bc-chuyenmon').value,
           doanthe: document.getElementById('pr-bc-doanthe').value,
-          trongtam: document.getElementById('pr-bc-trongtam').value
+          trongtam: document.getElementById('pr-bc-trongtam').value,
+          scores: collectMonthlyScoresFromInputs(),
+          includeScore: document.getElementById('pr-bc-include-score') ? document.getElementById('pr-bc-include-score').checked : true
         },
         ktgs: {
           checkedMembers: checkedIds,
@@ -10464,6 +10692,9 @@
         downloadHtmlAsWord(html, `Nghi_Quyet_Chi_Bo_2_Thang_${monthPad}_${data.year}.doc`);
         showToast('Đã xuất Nghị quyết Chi bộ hàng tháng!', 'success');
       } else if (kind === 'bc') {
+        const scoreSectionHtml = data.bc.includeScore !== false
+          ? `<div style="font-weight:bold; margin-top:10px;">IV. TỰ CHẤM ĐIỂM CHẤT LƯỢNG SINH HOẠT CHI BỘ THÁNG ${monthPad}/${data.year} (THANG 100 ĐIỂM)</div>${buildMonthlyScoreWordTableHtml(data.bc.scores)}`
+          : '';
         const html = `
           <div style="font-family:'Times New Roman', serif; font-size:13pt; color:#000; line-height:1.35;">
             ${headerHtml(`Số: ${String(data.docNum).padStart(2, '0')}-BC/CB2`)}
@@ -10481,6 +10712,7 @@
             <p style="text-align:justify;"><strong>4. Công tác lãnh đạo các tổ chức chính trị - xã hội:</strong> ${data.bc.doanthe}</p>
             <div style="font-weight:bold; margin-top:8px;">III. TRỌNG TÂM CÔNG TÁC THÁNG ${nextMPad}</div>
             <p style="text-align:justify; white-space:pre-wrap;">${data.bc.trongtam}</p>
+            ${scoreSectionHtml}
             <table style="width:100%; margin-top:16px; page-break-inside:avoid;">
               <tr>
                 <td style="width:45%; vertical-align:top;">
@@ -10502,6 +10734,57 @@
         `;
         downloadHtmlAsWord(html, `Bao_Cao_Hoat_Dong_Chi_Bo_2_Thang_${monthPad}_${data.year}.doc`);
         showToast('Đã xuất Báo cáo công tác Chi bộ hàng tháng!', 'success');
+      } else if (kind === 'bc_score') {
+        const html = `
+          <div style="font-family:'Times New Roman', serif; font-size:13pt; color:#000; line-height:1.35;">
+            ${headerHtml(`Số: ${String(data.docNum).padStart(2, '0')}-PĐG/CB2`)}
+            <div style="text-align:center; margin:14px 0;">
+              <div style="font-size:14pt; font-weight:bold;">PHIẾU CHẤM ĐIỂM</div>
+              <div style="font-size:13pt; font-weight:bold; margin-top:2px;">Đánh giá chất lượng sinh hoạt Chi bộ 2 tháng ${monthPad} năm ${data.year}</div>
+              <div style="font-style:italic; font-size:11pt; margin-top:2px;">(Áp dụng theo khung tiêu chí Hướng dẫn số 12-HD/BTCTW — Thang điểm 100)</div>
+              <div style="width:160px; border-bottom:1px solid #000; margin:6px auto 0 auto;"></div>
+            </div>
+            <p style="margin:4px 0;">- Tổng số đảng viên Chi bộ 2: <strong>${totalMem}</strong> đồng chí (Chính thức: ${officialCount}; Dự bị: ${probCount}).</p>
+            <p style="margin:4px 0;">- Có mặt dự sinh hoạt: <strong>${presentCount}/${totalMem}</strong> đồng chí; Vắng mặt: ${absentCount} đồng chí (Có phép: ${attStats.excused}; Không phép: ${attStats.unexcused}).</p>
+            <p style="margin:4px 0;">- Chủ trì sinh hoạt: Đồng chí <strong>${hostName}</strong> — Bí thư Chi bộ; Thư ký ghi biên bản: Đồng chí <strong>${secName}</strong> — Phó Bí thư Chi bộ.</p>
+            ${buildMonthlyScoreWordTableHtml(data.bc.scores)}
+            <p style="margin-top:8px;"><strong>Ý kiến nhận xét của Cấp ủy viên cấp trên dự sinh hoạt (nếu có):</strong></p>
+            <p style="margin:4px 0;">...........................................................................................................................................................................</p>
+            <p style="margin:4px 0;">...........................................................................................................................................................................</p>
+            <table style="width:100%; border-collapse:collapse; margin-top:16px; page-break-inside:avoid;">
+              <tr>
+                <td style="width:48%; text-align:center; vertical-align:top; padding:0 8px;">
+                  <p style="margin:0; font-weight:bold; font-size:12pt;">CẤP ỦY VIÊN CẤP TRÊN PHỤ TRÁCH</p>
+                  <p style="margin:0; font-size:12pt;">&nbsp;</p>
+                  <p style="margin:2px 0 0 0; font-style:italic; font-size:11pt;">(Ký, ghi rõ họ tên)</p>
+                </td>
+                <td style="width:52%; text-align:center; vertical-align:top; padding:0 8px;">
+                  <p style="margin:0; font-weight:bold; font-size:12pt;">T/M CHI ỦY CHI BỘ 2</p>
+                  <p style="margin:0; font-weight:bold; font-size:12pt;">BÍ THƯ</p>
+                  <p style="margin:2px 0 0 0; font-style:italic; font-size:11pt;">(Ký, ghi rõ họ tên và đóng dấu)</p>
+                </td>
+              </tr>
+              <tr>
+                <td style="width:48%; text-align:center; padding:0;">
+                  <p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p>
+                </td>
+                <td style="width:52%; text-align:center; padding:0;">
+                  <p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p><p style="margin:0; line-height:1.4; font-size:13pt;">&nbsp;</p>
+                </td>
+              </tr>
+              <tr>
+                <td style="width:48%; text-align:center; vertical-align:bottom; padding:0 8px;">
+                  <p style="margin:0; font-weight:bold; font-size:13pt;">........................................</p>
+                </td>
+                <td style="width:52%; text-align:center; vertical-align:bottom; padding:0 8px;">
+                  <p style="margin:0; font-weight:bold; font-size:13pt; text-transform:uppercase;">${hostName}</p>
+                </td>
+              </tr>
+            </table>
+          </div>
+        `;
+        downloadHtmlAsWord(html, `Phieu_Cham_Diem_Sinh_Hoat_Chi_Bo_2_Thang_${monthPad}_${data.year}.doc`);
+        showToast('Đã xuất Phiếu chấm điểm chất lượng sinh hoạt Chi bộ tháng!', 'success');
       } else {
         const checkedIds = data.ktgs.checkedMembers || [];
         const checkedNames = appData.members.filter(m => checkedIds.includes(m.id)).map(m => m.name);
